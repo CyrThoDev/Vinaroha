@@ -128,24 +128,29 @@ export interface ProducteursPageData extends PageHeroData {
 }
 
 export const boxPageOffresQuery = groq`*[_type == "boxPageOffres"][0] {
-  offres[] { description, detail, prix, prix3Mois, prix6Mois, prix12Mois }
+  offres[] { image { asset->{ url } }, description, detail, prix, prix3Mois, prix6Mois, prix12Mois }
 }`
 
-export const boxPageDuMoisQuery = groq`*[_type == "boxPageDuMois"][0] {
-  image { asset->{ url } }, nom, description
+export const boxPageAbonnementQuery = groq`*[_type == "boxPageAbonnement"][0] {
+  eyebrow, titre, description, image { asset->{ url } }
 }`
 
-export interface BoxDuMoisData {
-  image?: { asset?: { url: string } }
-  nom?: string
+export const boxPageOffrirQuery = groq`*[_type == "boxPageOffrir"][0] {
+  eyebrow, titre, description, image { asset->{ url } }
+}`
+
+export interface BoxPageHeroData {
+  eyebrow?: string
+  titre?: string
   description?: string
+  image?: { asset?: { url: string } }
 }
 
 export const boxPageQuery = groq`{
   "hero": *[_type == "boxPageHero"][0] { eyebrow, ${pageHeroFields} },
   "offresDoc": *[_type == "boxPageOffres"][0] {
     offresTitre,
-    offres[] { description, detail, prix, prix3Mois, prix6Mois, prix12Mois },
+    offres[] { image { asset->{ url } }, description, detail, prix, prix3Mois, prix6Mois, prix12Mois },
     abonnementTitre,
     abonnementTexte
   },
@@ -166,6 +171,7 @@ export interface BoxPageData extends PageHeroData {
   eyebrow?: string
   offresTitre?: string
   offres?: Array<{
+    image?: { asset?: { url: string } }
     description?: string
     detail?: string
     prix?: string

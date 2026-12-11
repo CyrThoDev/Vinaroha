@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
-import { boxPageOffresQuery, boxPageDuMoisQuery } from '@/sanity/lib/queries'
-import type { BoxDuMoisData } from '@/sanity/lib/queries'
+import { boxPageOffresQuery, boxPageOffrirQuery } from '@/sanity/lib/queries'
+import type { BoxPageHeroData } from '@/sanity/lib/queries'
 import { PageHero } from '../../_components/PageHero'
 import { CommandeForm } from '../CommandeForm'
 import type { OffreBox } from '../pricing'
@@ -14,18 +14,18 @@ export const metadata: Metadata = {
 }
 
 export default async function OffrirBoxPage() {
-  const [data, boxDuMois] = await Promise.all([
+  const [data, hero] = await Promise.all([
     client.fetch<{ offres?: OffreBox[] } | null>(boxPageOffresQuery as string).catch(() => null),
-    client.fetch<BoxDuMoisData | null>(boxPageDuMoisQuery as string).catch(() => null),
+    client.fetch<BoxPageHeroData | null>(boxPageOffrirQuery as string).catch(() => null),
   ])
 
   return (
     <main>
       <PageHero
-        eyebrow="Cadeau"
-        title="J'offre la Box"
-        description="Faites plaisir à un proche amateur de vin : choisissez la formule et la durée, on s'occupe du reste."
-        imageUrl={boxDuMois?.image?.asset?.url}
+        eyebrow={hero?.eyebrow ?? 'Cadeau'}
+        title={hero?.titre ?? "J'offre la Box"}
+        description={hero?.description ?? 'Faites plaisir à un proche amateur de vin : choisissez la formule et la durée, on s\'occupe du reste.'}
+        imageUrl={hero?.image?.asset?.url}
       />
       <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">

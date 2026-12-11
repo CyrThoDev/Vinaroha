@@ -46,11 +46,12 @@ export const structure: StructureResolver = async (S, context) => {
 
       pageFolder(S, 'Page La Box', [
         { type: 'boxPageHero', title: 'En-tête' },
-        { type: 'boxPageDuMois', title: "Box du mois (pages Je m'abonne / J'offre)" },
         { type: 'boxPageOffres', title: 'Offres' },
         { type: 'boxPageCommentCaMarche', title: 'Comment ça marche' },
         { type: 'boxPageTemoignage', title: 'Témoignage' },
         { type: 'boxPageFaq', title: 'FAQ' },
+        { type: 'boxPageAbonnement', title: "Page Je m'abonne" },
+        { type: 'boxPageOffrir', title: "Page J'offre" },
       ]),
       pageFolder(S, 'Page Producteurs', [
         { type: 'producteursPageHero', title: 'En-tête' },
