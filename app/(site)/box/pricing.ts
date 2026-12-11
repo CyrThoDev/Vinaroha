@@ -15,6 +15,7 @@ export const DUREES: { mois: DureeMois; label: string }[] = [
 ]
 
 export type OffreBox = {
+  image?: { asset?: { url: string } }
   description?: string
   detail?: string
   prix?: string

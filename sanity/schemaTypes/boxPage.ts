@@ -15,29 +15,32 @@ export const boxPageHeroSchema = defineType({
   preview: { prepare: () => ({ title: 'En-tête' }) },
 })
 
-export const boxPageDuMoisSchema = defineType({
-  name: 'boxPageDuMois',
-  title: 'Page La Box — Box du mois (exemple)',
+export const boxPageAbonnementSchema = defineType({
+  name: 'boxPageAbonnement',
+  title: 'Page Je m\'abonne',
   type: 'document',
   icon: PackageIcon,
   fields: [
-    defineField({
-      name: 'image',
-      title: 'Photo de la box du mois',
-      type: 'image',
-      options: { hotspot: true },
-      description: 'Affichée en en-tête des pages "Je m\'abonne" et "J\'offre la Box", et comme exemple de box.',
-    }),
-    defineField({ name: 'nom', title: 'Nom de la box du mois', type: 'string', description: 'Ex : La box de décembre' }),
-    defineField({
-      name: 'description',
-      title: 'Description',
-      type: 'text',
-      rows: 3,
-      description: 'Ex : 2 vins effervescents pour les fêtes, une fiche producteur et un livret de dégustation.',
-    }),
+    defineField({ name: 'eyebrow', title: 'Sur-titre', type: 'string', description: 'Ex : Abonnement' }),
+    defineField({ name: 'titre', title: 'Titre', type: 'string', description: 'Ex : Je m\'abonne' }),
+    defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 }),
+    defineField({ name: 'image', title: 'Photo', type: 'image', options: { hotspot: true } }),
   ],
-  preview: { prepare: () => ({ title: 'Box du mois (exemple)' }) },
+  preview: { prepare: () => ({ title: 'Page Je m\'abonne' }) },
+})
+
+export const boxPageOffrirSchema = defineType({
+  name: 'boxPageOffrir',
+  title: 'Page J\'offre',
+  type: 'document',
+  icon: PackageIcon,
+  fields: [
+    defineField({ name: 'eyebrow', title: 'Sur-titre', type: 'string', description: 'Ex : Cadeau' }),
+    defineField({ name: 'titre', title: 'Titre', type: 'string', description: 'Ex : J\'offre la Box' }),
+    defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 }),
+    defineField({ name: 'image', title: 'Photo', type: 'image', options: { hotspot: true } }),
+  ],
+  preview: { prepare: () => ({ title: 'Page J\'offre' }) },
 })
 
 export const boxPageOffresSchema = defineType({
@@ -56,6 +59,13 @@ export const boxPageOffresSchema = defineType({
           type: 'object',
           name: 'offre',
           fields: [
+            defineField({
+              name: 'image',
+              title: 'Photo',
+              type: 'image',
+              options: { hotspot: true },
+              description: "Affichée sur les pages \"Je m'abonne\" et \"J'offre la Box\", à côté de cette formule.",
+            }),
             defineField({ name: 'description', title: 'Description', type: 'text', rows: 2 }),
             defineField({ name: 'detail', title: 'Détail', type: 'string', description: 'Ex : 2 bouteilles par box' }),
             defineField({ name: 'prix', title: 'Prix de base', type: 'string', description: 'Affiché tant que les prix par durée ci-dessous ne sont pas renseignés. Ex : À partir de 25€ par mois' }),
@@ -79,7 +89,7 @@ export const boxPageOffresSchema = defineType({
             }),
           ],
           preview: {
-            select: { title: 'detail', subtitle: 'prix' },
+            select: { title: 'detail', subtitle: 'prix', media: 'image' },
           },
         },
       ],
