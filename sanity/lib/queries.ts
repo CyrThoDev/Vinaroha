@@ -127,11 +127,25 @@ export interface ProducteursPageData extends PageHeroData {
   galerie?: Array<{ asset?: { url: string } }>
 }
 
+export const boxPageOffresQuery = groq`*[_type == "boxPageOffres"][0] {
+  offres[] { description, detail, prix, prix3Mois, prix6Mois, prix12Mois }
+}`
+
+export const boxPageDuMoisQuery = groq`*[_type == "boxPageDuMois"][0] {
+  image { asset->{ url } }, nom, description
+}`
+
+export interface BoxDuMoisData {
+  image?: { asset?: { url: string } }
+  nom?: string
+  description?: string
+}
+
 export const boxPageQuery = groq`{
   "hero": *[_type == "boxPageHero"][0] { eyebrow, ${pageHeroFields} },
   "offresDoc": *[_type == "boxPageOffres"][0] {
     offresTitre,
-    offres[] { nom, description, detail, prix },
+    offres[] { description, detail, prix, prix3Mois, prix6Mois, prix12Mois },
     abonnementTitre,
     abonnementTexte
   },
@@ -151,7 +165,14 @@ export interface PageHeroData {
 export interface BoxPageData extends PageHeroData {
   eyebrow?: string
   offresTitre?: string
-  offres?: Array<{ nom?: string; description?: string; detail?: string; prix?: string }>
+  offres?: Array<{
+    description?: string
+    detail?: string
+    prix?: string
+    prix3Mois?: number
+    prix6Mois?: number
+    prix12Mois?: number
+  }>
   abonnementTitre?: string
   abonnementTexte?: string
   commentCaMarcheTitre?: string
@@ -258,7 +279,7 @@ export interface ProPageData {
 export interface SanityEvent {
   _id: string
   title: string
-  description: string | null
+  description: PortableTextBlock[] | null
   slug: string
   date: string
   endDate: string | null

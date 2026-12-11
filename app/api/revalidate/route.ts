@@ -12,7 +12,8 @@ const TYPE_TO_PATHS: Record<string, string[]> = {
   producteur: ['/', '/producteurs'],
 
   boxPageHero: ['/box'],
-  boxPageOffres: ['/box'],
+  boxPageDuMois: ['/box/abonnement', '/box/offrir'],
+  boxPageOffres: ['/box', '/box/abonnement', '/box/offrir'],
   boxPageCommentCaMarche: ['/box'],
   boxPageTemoignage: ['/box'],
   boxPageFaq: ['/box'],

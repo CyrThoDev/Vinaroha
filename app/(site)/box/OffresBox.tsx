@@ -1,34 +1,13 @@
 import Link from 'next/link'
 import { Asset } from '@/app/components/Asset'
-
-type Offre = {
-  nom?: string
-  description?: string
-  detail?: string
-  prix?: string
-}
+import { NOMS_OFFRES, OFFRES_DEFAUT, type OffreBox } from './pricing'
 
 type OffresBoxProps = {
   titre?: string
-  offres?: Offre[]
+  offres?: OffreBox[]
   abonnementTitre?: string
   abonnementTexte?: string
 }
-
-const OFFRES_DEFAUT: Offre[] = [
-  {
-    nom: 'Découverte',
-    description: "Des vins accessibles pour l'apéritif ou le repas",
-    detail: '2 bouteilles par box',
-    prix: 'À partir de 25€ par mois',
-  },
-  {
-    nom: 'Épicurienne',
-    description: 'Des vins haut de gamme étonnants et leurs recettes associées pour tester de nouveaux accords.',
-    detail: '2 bouteilles par box',
-    prix: 'À partir de 40€ par mois',
-  },
-]
 
 export function OffresBox({ titre, offres, abonnementTitre, abonnementTexte }: OffresBoxProps) {
   const items = offres && offres.length > 0 ? offres : OFFRES_DEFAUT
@@ -53,11 +32,11 @@ export function OffresBox({ titre, offres, abonnementTitre, abonnementTexte }: O
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-12">
           {items.map((offre, i) => (
-            <div key={offre.nom ?? i} className="border border-zinc-400 rounded-2xl p-8 flex flex-col gap-4">
+            <div key={i} className="border border-zinc-400 rounded-2xl p-8 flex flex-col gap-4">
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-1 lg:gap-4">
                 <div>
                   <p className="font-lovelo text-3xl uppercase leading-none text-zinc-900">La Box</p>
-                  <p className="font-railey text-3xl text-yellow -mt-1">{offre.nom}</p>
+                  <p className="font-railey text-3xl text-yellow -mt-1">{NOMS_OFFRES[i]}</p>
                 </div>
                 <p className="font-accent text-lg lg:text-2xl font-black text-yellow text-left lg:text-right leading-tight shrink-0">
                   {offre.prix}

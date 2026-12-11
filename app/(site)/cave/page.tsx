@@ -18,7 +18,7 @@ export const revalidate = 86400
 export const metadata: Metadata = {
   title: 'La Cave',
   description:
-    "La cave Vin'Aroha à Mimizan : un lieu de rencontre et de dégustation autour de vins naturels, bio et biodynamiques choisis avec soin.",
+    "La cave Vin'Aroha à Mimizan : un lieu de rencontre et de dégustation autour de vins bio et biodynamiques choisis avec soin.",
 }
 
 type SiteSettings = {

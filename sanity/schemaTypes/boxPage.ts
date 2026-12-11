@@ -15,6 +15,31 @@ export const boxPageHeroSchema = defineType({
   preview: { prepare: () => ({ title: 'En-tête' }) },
 })
 
+export const boxPageDuMoisSchema = defineType({
+  name: 'boxPageDuMois',
+  title: 'Page La Box — Box du mois (exemple)',
+  type: 'document',
+  icon: PackageIcon,
+  fields: [
+    defineField({
+      name: 'image',
+      title: 'Photo de la box du mois',
+      type: 'image',
+      options: { hotspot: true },
+      description: 'Affichée en en-tête des pages "Je m\'abonne" et "J\'offre la Box", et comme exemple de box.',
+    }),
+    defineField({ name: 'nom', title: 'Nom de la box du mois', type: 'string', description: 'Ex : La box de décembre' }),
+    defineField({
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      rows: 3,
+      description: 'Ex : 2 vins effervescents pour les fêtes, une fiche producteur et un livret de dégustation.',
+    }),
+  ],
+  preview: { prepare: () => ({ title: 'Box du mois (exemple)' }) },
+})
+
 export const boxPageOffresSchema = defineType({
   name: 'boxPageOffres',
   title: 'Page La Box — Offres',
@@ -31,13 +56,30 @@ export const boxPageOffresSchema = defineType({
           type: 'object',
           name: 'offre',
           fields: [
-            defineField({ name: 'nom', title: 'Nom de la formule', type: 'string', description: 'Ex : Découverte' }),
             defineField({ name: 'description', title: 'Description', type: 'text', rows: 2 }),
             defineField({ name: 'detail', title: 'Détail', type: 'string', description: 'Ex : 2 bouteilles par box' }),
-            defineField({ name: 'prix', title: 'Prix', type: 'string', description: 'Ex : À partir de 25€ par mois' }),
+            defineField({ name: 'prix', title: 'Prix de base', type: 'string', description: 'Affiché tant que les prix par durée ci-dessous ne sont pas renseignés. Ex : À partir de 25€ par mois' }),
+            defineField({
+              name: 'prix3Mois',
+              title: 'Prix mensuel — engagement 3 mois',
+              type: 'number',
+              description: 'En euros. Laisser vide pour afficher le prix de base.',
+            }),
+            defineField({
+              name: 'prix6Mois',
+              title: 'Prix mensuel — engagement 6 mois',
+              type: 'number',
+              description: 'En euros. Laisser vide pour afficher le prix de base.',
+            }),
+            defineField({
+              name: 'prix12Mois',
+              title: 'Prix mensuel — engagement 12 mois',
+              type: 'number',
+              description: 'En euros. Laisser vide pour afficher le prix de base.',
+            }),
           ],
           preview: {
-            select: { title: 'nom', subtitle: 'prix' },
+            select: { title: 'detail', subtitle: 'prix' },
           },
         },
       ],

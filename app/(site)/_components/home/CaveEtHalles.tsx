@@ -41,7 +41,7 @@ export function CaveEtHalles({
             {titre ?? 'Poussez la porte de notre cave'}
           </h1>
           <p className="max-w-md">
-            {texte ?? "Une équipe passionnée vous accueille pour vous guider dans la découverte de vins naturels, bio et biodynamiques choisis avec soin auprès de producteurs engagés."}
+            {texte ?? "Une équipe passionnée vous accueille pour vous guider dans la découverte de vins bio et biodynamiques choisis avec soin auprès de producteurs engagés."}
           </p>
           <Link
             href="/cave"
@@ -98,7 +98,7 @@ export function CaveEtHalles({
               La Cave
             </span>
             <p className="text-zinc-600">
-              {caveTexte ?? "Un espace chaleureux dédié au conseil, à la découverte et au partage. Venez rencontrer notre équipe, déguster et repartir avec la bouteille qui vous correspond. Nous sélectionnons des vins naturels et vivants, avec une attention particulière au terroir."}
+              {caveTexte ?? "Un espace chaleureux dédié au conseil, à la découverte et au partage. Venez rencontrer notre équipe, déguster et repartir avec la bouteille qui vous correspond. Nous sélectionnons des vins vivants, avec une attention particulière au terroir."}
             </p>
           </div>
 

@@ -15,11 +15,11 @@ export const revalidate = 86400
 export const metadata: Metadata = {
   title: "Accueil",
   description:
-    "Vin'Aroha, votre cave à vins naturels à Mimizan (Landes). Découvrez nos sélections de producteurs engagés, notre box vin mensuelle et nos prochains événements.",
+    "Vin'Aroha, votre cave à vins bio à Mimizan (Landes). Découvrez nos sélections de producteurs engagés, notre box vin mensuelle et nos prochains événements.",
   openGraph: {
-    title: "Vin'Aroha — Cave à vins naturels, Mimizan",
+    title: "Vin'Aroha — Cave à vins bio, Mimizan",
     description:
-      "Votre cave à vins naturels à Mimizan. Box vin, dégustations, masterclasses et rencontres producteurs.",
+      "Votre cave à vins bio à Mimizan. Box vin, dégustations, masterclasses et rencontres producteurs.",
   },
 }
 

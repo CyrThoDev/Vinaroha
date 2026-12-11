@@ -23,7 +23,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     '@type': 'LiquorStore',
     name: "Vin'Aroha",
     description:
-      "Cave à vins naturels et de terroir à Mimizan (Landes). Dégustations, masterclasses, rencontres producteurs et box vin mensuelle.",
+      "Cave à vins bio et de terroir à Mimizan (Landes). Dégustations, masterclasses, rencontres producteurs et box vin mensuelle.",
     url: 'https://vinaroha.com',
     email: 'contact@vinaroha.com',
     ...(settings?.telephone ? { telephone: settings.telephone } : {}),
@@ -51,7 +51,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       longitude: -1.2319,
     },
     priceRange: '€€',
-    servesCuisine: 'Vins naturels, vins de terroir',
+    servesCuisine: 'Vins bio, vins de terroir',
     ...(settings?.socials
       ? {
           sameAs: [

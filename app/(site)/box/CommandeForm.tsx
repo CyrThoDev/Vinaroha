@@ -1,21 +1,19 @@
 'use client'
 
 import { useState } from 'react'
-
-const FORMULES = [
-  { value: 'decouverte', nom: 'Découverte', prix: 'À partir de 25€/mois' },
-  { value: 'epicurienne', nom: 'Épicurienne', prix: 'À partir de 40€/mois' },
-]
-
-const DUREES = ['3 mois', '6 mois', '12 mois']
+import { DUREES, FORMULE_VALUES, NOMS_OFFRES, OFFRES_DEFAUT, prixAffiche, type DureeMois, type OffreBox } from './pricing'
 
 type CommandeFormProps = {
   type: 'abonnement' | 'offrir'
+  offres?: OffreBox[]
 }
 
-export function CommandeForm({ type }: CommandeFormProps) {
-  const [formule, setFormule] = useState(FORMULES[0].value)
-  const [duree, setDuree] = useState(DUREES[0])
+export function CommandeForm({ type, offres }: CommandeFormProps) {
+  const items = offres && offres.length > 0 ? offres : OFFRES_DEFAUT
+  const formules = items.slice(0, FORMULE_VALUES.length).map((offre, i) => ({ value: FORMULE_VALUES[i], nom: NOMS_OFFRES[i], offre }))
+
+  const [formule, setFormule] = useState(formules[0].value)
+  const [duree, setDuree] = useState<DureeMois>(DUREES[0].mois)
   const [nom, setNom] = useState('')
   const [email, setEmail] = useState('')
   const [telephone, setTelephone] = useState('')
@@ -24,7 +22,8 @@ export function CommandeForm({ type }: CommandeFormProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [feedback, setFeedback] = useState('')
 
-  const formuleActuelle = FORMULES.find((f) => f.value === formule) ?? FORMULES[0]
+  const formuleActuelle = formules.find((f) => f.value === formule) ?? formules[0]
+  const dureeActuelle = DUREES.find((d) => d.mois === duree) ?? DUREES[0]
 
   const handleSubmit = async (e: { preventDefault(): void }) => {
     e.preventDefault()
@@ -33,7 +32,7 @@ export function CommandeForm({ type }: CommandeFormProps) {
     const res = await fetch('/api/box-commande', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, formule, duree, nom, email, telephone, message, website }),
+      body: JSON.stringify({ type, formule, duree: dureeActuelle.label, nom, email, telephone, message, website }),
     })
     const data = await res.json()
 
@@ -57,7 +56,8 @@ export function CommandeForm({ type }: CommandeFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-lg flex flex-col gap-8">
+    <div className="flex flex-col gap-10">
+      <form onSubmit={handleSubmit} className="max-w-lg flex flex-col gap-8">
 
       {/* Piège anti-robots — invisible et ignoré par les humains */}
       <input
@@ -74,7 +74,7 @@ export function CommandeForm({ type }: CommandeFormProps) {
       <div>
         <p className="font-black uppercase   text-zinc-500 mb-3">Choisissez votre formule</p>
         <div className="flex flex-col gap-3">
-          {FORMULES.map((f) => (
+          {formules.map((f) => (
             <label
               key={f.value}
               className={`flex items-center justify-between gap-4 border rounded-xl px-5 py-4 cursor-pointer transition-colors ${
@@ -95,7 +95,7 @@ export function CommandeForm({ type }: CommandeFormProps) {
                   <span className="font-railey text-xl text-yellow">{f.nom}</span>
                 </span>
               </span>
-              <span className=" text-zinc-500">{f.prix}</span>
+              <span className=" text-zinc-500">{prixAffiche(f.offre, duree)}</span>
             </label>
           ))}
         </div>
@@ -107,20 +107,20 @@ export function CommandeForm({ type }: CommandeFormProps) {
         <div className="flex gap-3">
           {DUREES.map((d) => (
             <label
-              key={d}
+              key={d.mois}
               className={`flex-1 text-center border rounded-xl py-3 cursor-pointer font-black uppercase  transition-colors ${
-                duree === d ? 'border-yellow bg-yellow/10 text-zinc-900' : 'border-zinc-200 text-zinc-700 hover:border-zinc-400'
+                duree === d.mois ? 'border-yellow bg-yellow/10 text-zinc-900' : 'border-zinc-200 text-zinc-700 hover:border-zinc-400'
               }`}
             >
               <input
                 type="radio"
                 name="duree"
-                value={d}
-                checked={duree === d}
-                onChange={() => setDuree(d)}
+                value={d.mois}
+                checked={duree === d.mois}
+                onChange={() => setDuree(d.mois)}
                 className="sr-only"
               />
-              {d}
+              {d.label}
             </label>
           ))}
         </div>
@@ -172,10 +172,10 @@ export function CommandeForm({ type }: CommandeFormProps) {
           <p className="flex items-baseline gap-1.5 flex-wrap">
             <span className="font-lovelo text-lg uppercase leading-none text-zinc-900">La Box</span>
             <span className="font-railey text-xl text-yellow">{formuleActuelle.nom}</span>
-            <span className="text-zinc-500">· {duree}</span>
+            <span className="text-zinc-500">· {dureeActuelle.label}</span>
           </p>
         </div>
-        <p className="font-black text-yellow sm:text-right shrink-0">{formuleActuelle.prix}</p>
+        <p className="font-black text-yellow sm:text-right shrink-0">{prixAffiche(formuleActuelle.offre, duree)}</p>
       </div>
 
       <button
@@ -194,6 +194,7 @@ export function CommandeForm({ type }: CommandeFormProps) {
         Cette demande est envoyée directement à notre équipe, qui revient vers vous rapidement pour finaliser
         {type === 'offrir' ? ' le cadeau' : " l'abonnement"} et le règlement.
       </p>
-    </form>
+      </form>
+    </div>
   )
 }
