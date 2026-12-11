@@ -54,7 +54,7 @@ const SECTIONS_DEFAUT: EvenementsSection[] = [
     texte:
       "Un coffret pour un proche, une carte cadeau à composer soi-même, ou des attentions pour toute une équipe : on prépare des cadeaux qui ont du goût et qui font plaisir à coup sûr.",
     points: [
-      "Coffrets cadeaux, cuvées naturelles choisies pour l'occasion",
+      "Coffrets cadeaux, cuvées choisies pour l'occasion",
       'Cartes cadeaux au montant de votre choix, en boutique ou à distance',
       'Cadeaux d\'entreprise & comités : devis, personnalisation, volumes',
     ],

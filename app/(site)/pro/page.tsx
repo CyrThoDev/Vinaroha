@@ -16,7 +16,7 @@ export const revalidate = 86400
 export const metadata: Metadata = {
   title: 'Professionnels & Restaurateurs',
   description:
-    "Vous êtes restaurateur ou professionnel ? Vin'Aroha vous accompagne avec une sélection de vins naturels, des tarifs pro et un suivi personnalisé.",
+    "Vous êtes restaurateur ou professionnel ? Vin'Aroha vous accompagne avec une sélection de vins bio et biodynamiques, des tarifs pro et un suivi personnalisé.",
 }
 
 export default async function ProPage() {

@@ -16,7 +16,7 @@ export const revalidate = 86400
 export const metadata: Metadata = {
   title: 'Sur nos étagères',
   description:
-    "Découvrez les producteurs engagés sélectionnés par Vin'Aroha : vignerons naturels, bio et biodynamiques.",
+    "Découvrez les producteurs engagés sélectionnés par Vin'Aroha : vignerons bio et biodynamiques.",
 }
 
 type ProducteurDuMois = {

@@ -29,7 +29,7 @@ export function BoxAbonnement({ imageUrl, eyebrow, titre, texte }: BoxAbonnement
               <h2 className="font-lovelo text-5xl md:text-6xl uppercase leading-none text-zinc-900">{titre ?? 'La Box'}</h2>
             </div>
             <p className="  max-w-sm whitespace-pre-line">
-              {texte ?? "Chaque mois, une sélection de cuvées naturelles dénichées par Delphine, accompagnée des histoires de celles et ceux qui les font. À déguster chez vous ou à offrir.\nSans engagement · retrait aux Halles ou livraison"}
+              {texte ?? "Chaque mois, une sélection de cuvées dénichées par Delphine, accompagnée des histoires de celles et ceux qui les font. À déguster chez vous ou à offrir.\nSans engagement · retrait aux Halles ou livraison"}
             </p>
             <Link
               href="/box"

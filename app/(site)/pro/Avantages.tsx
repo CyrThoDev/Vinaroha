@@ -9,8 +9,8 @@ type AvantagesProps = {
 
 const AVANTAGES_DEFAUT: Avantage[] = [
   {
-    titre: 'Vins naturels sélectionnés',
-    texte: 'Une sélection de vins naturels, bio et biodynamiques choisis avec soin auprès de producteurs engagés.',
+    titre: 'Vins bio et biodynamiques sélectionnés',
+    texte: 'Une sélection de vins bio et biodynamiques choisis avec soin auprès de producteurs engagés.',
   },
   {
     titre: 'Accompagnement personnalisé',

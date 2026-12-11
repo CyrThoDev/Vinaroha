@@ -6,6 +6,7 @@ import { producteurSchema } from './producteur'
 import { homePageSchema } from './homePage'
 import {
   boxPageHeroSchema,
+  boxPageDuMoisSchema,
   boxPageOffresSchema,
   boxPageCommentCaMarcheSchema,
   boxPageTemoignageSchema,
@@ -50,6 +51,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     siteSettingsSchema,
     homePageSchema,
     boxPageHeroSchema,
+    boxPageDuMoisSchema,
     boxPageOffresSchema,
     boxPageCommentCaMarcheSchema,
     boxPageTemoignageSchema,

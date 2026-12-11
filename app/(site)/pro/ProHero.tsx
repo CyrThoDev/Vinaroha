@@ -9,7 +9,7 @@ type ProHeroProps = {
 }
 
 const DESCRIPTION_DEFAUT =
-  "Vous êtes restaurateur, caviste ou professionnel de la restauration ? Vin'Aroha vous accompagne avec une sélection de vins naturels, des tarifs adaptés et un suivi personnalisé pour votre carte."
+  "Vous êtes restaurateur, caviste ou professionnel de la restauration ? Vin'Aroha vous accompagne avec une sélection de vins bio et biodynamiques, des tarifs adaptés et un suivi personnalisé pour votre carte."
 
 export function ProHero({ titre, description, imageUrl, telephone, whatsapp }: ProHeroProps) {
   return (

@@ -20,7 +20,7 @@ const QUESTIONS_DEFAUT: Question[] = [
   {
     question: 'Quels types de vins vais-je recevoir ?',
     reponse:
-      "Des vins naturels, bio et biodynamiques sélectionnés par notre équipe selon la formule choisie (Découverte ou Épicurienne).",
+      "Des vins bio et biodynamiques sélectionnés par notre équipe selon la formule choisie (Découverte ou Épicurienne).",
   },
   {
     question: 'Puis-je offrir un abonnement ?',

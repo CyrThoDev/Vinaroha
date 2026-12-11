@@ -25,7 +25,7 @@ const EVENEMENTS_DEFAUT: Evenement[] = [
   },
   {
     label: 'Masterclass',
-    description: 'Un sujet, une heure trente, verre en main : les vins naturels, les accords, les régions. Pour les curieux.',
+    description: 'Un sujet, une heure trente, verre en main : les vins bio, les accords, les régions. Pour les curieux.',
   },
   {
     label: 'Rencontres producteurs',

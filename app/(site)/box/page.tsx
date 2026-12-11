@@ -13,7 +13,7 @@ export const revalidate = 86400
 export const metadata: Metadata = {
   title: 'La Box',
   description:
-    "La Box Vin'Aroha : chaque mois, une sélection de cuvées naturelles dénichées par Delphine, à déguster chez vous ou à offrir.",
+    "La Box Vin'Aroha : chaque mois, une sélection de cuvées dénichées par Delphine, à déguster chez vous ou à offrir.",
 }
 
 const DESCRIPTION_DEFAUT = [

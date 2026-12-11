@@ -26,7 +26,7 @@ export const proPageAvantagesSchema = defineType({
       of: [{
         type: 'object', name: 'avantage',
         fields: [
-          defineField({ name: 'titre', title: 'Titre', type: 'string', description: 'Ex : Vins naturels sélectionnés' }),
+          defineField({ name: 'titre', title: 'Titre', type: 'string', description: 'Ex : Vins bio et biodynamiques sélectionnés' }),
           defineField({ name: 'texte', title: 'Texte', type: 'text', rows: 2 }),
         ],
         preview: { select: { title: 'titre' } },
