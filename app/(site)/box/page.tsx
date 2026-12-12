@@ -49,7 +49,7 @@ export default async function BoxPage() {
         etape2Texte={page?.etape2Texte}
         etape2Note={page?.etape2Note}
       />
-      <Temoignage citation={page?.temoignage} auteur={page?.temoignageAuteur} />
+      <Temoignage temoignages={page?.temoignages} />
       <FAQ titre={page?.faqTitre} questions={page?.faq} />
     </main>
   )

@@ -116,14 +116,28 @@ export const boxPageCommentCaMarcheSchema = defineType({
 
 export const boxPageTemoignageSchema = defineType({
   name: 'boxPageTemoignage',
-  title: 'Page La Box — Témoignage',
+  title: 'Page La Box — Témoignages',
   type: 'document',
   icon: PackageIcon,
   fields: [
-    defineField({ name: 'temoignage', title: 'Citation', type: 'text', rows: 3 }),
-    defineField({ name: 'temoignageAuteur', title: 'Auteur', type: 'string', description: 'Ex : Claire, cliente depuis 2024 (optionnel)' }),
+    defineField({
+      name: 'temoignages',
+      title: 'Témoignages',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'temoignage',
+          fields: [
+            defineField({ name: 'citation', title: 'Citation', type: 'text', rows: 3 }),
+            defineField({ name: 'auteur', title: 'Auteur', type: 'string', description: 'Ex : Claire, cliente depuis 2024 (optionnel)' }),
+          ],
+          preview: { select: { title: 'auteur', subtitle: 'citation' } },
+        },
+      ],
+    }),
   ],
-  preview: { prepare: () => ({ title: 'Témoignage' }) },
+  preview: { prepare: () => ({ title: 'Témoignages' }) },
 })
 
 export const boxPageFaqSchema = defineType({

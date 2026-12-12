@@ -157,7 +157,7 @@ export const boxPageQuery = groq`{
   "commentCaMarche": *[_type == "boxPageCommentCaMarche"][0] {
     commentCaMarcheTitre, etape1Texte, etape2Texte, etape2Note
   },
-  "temoignageDoc": *[_type == "boxPageTemoignage"][0] { temoignage, temoignageAuteur },
+  "temoignageDoc": *[_type == "boxPageTemoignage"][0] { temoignages[] { citation, auteur } },
   "faqDoc": *[_type == "boxPageFaq"][0] { faqTitre, faq[] { question, reponse } }
 }`
 
@@ -185,8 +185,7 @@ export interface BoxPageData extends PageHeroData {
   etape1Texte?: string
   etape2Texte?: string
   etape2Note?: string
-  temoignage?: string
-  temoignageAuteur?: string
+  temoignages?: Array<{ citation?: string; auteur?: string }>
   faqTitre?: string
   faq?: Array<{ question?: string; reponse?: string }>
 }
