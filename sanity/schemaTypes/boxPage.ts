@@ -60,6 +60,13 @@ export const boxPageOffresSchema = defineType({
           name: 'offre',
           fields: [
             defineField({
+              name: 'nom',
+              title: 'Formule',
+              type: 'string',
+              readOnly: true,
+              description: 'Juste pour repérer quelle box est laquelle ici — le nom est fixé dans le code et ne peut pas être changé.',
+            }),
+            defineField({
               name: 'image',
               title: 'Photo',
               type: 'image',
@@ -89,7 +96,7 @@ export const boxPageOffresSchema = defineType({
             }),
           ],
           preview: {
-            select: { title: 'detail', subtitle: 'prix', media: 'image' },
+            select: { title: 'nom', subtitle: 'prix', media: 'image' },
           },
         },
       ],
