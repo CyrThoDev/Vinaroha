@@ -48,7 +48,7 @@ export const structure: StructureResolver = async (S, context) => {
         { type: 'boxPageHero', title: 'En-tête' },
         { type: 'boxPageOffres', title: 'Offres' },
         { type: 'boxPageCommentCaMarche', title: 'Comment ça marche' },
-        { type: 'boxPageTemoignage', title: 'Témoignage' },
+        { type: 'boxPageTemoignage', title: 'Témoignages' },
         { type: 'boxPageFaq', title: 'FAQ' },
         { type: 'boxPageAbonnement', title: "Page Je m'abonne" },
         { type: 'boxPageOffrir', title: "Page J'offre" },
