@@ -11,8 +11,12 @@ function fmtDate(iso: string) {
   const month = d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '')
   return {
     label: `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${d.getDate()} ${month}`,
-    time: `${d.getHours()}h${d.getMinutes().toString().padStart(2, '0')}`,
   }
+}
+
+function fmtTime(iso: string) {
+  const d = new Date(iso)
+  return `${d.getHours()}h${d.getMinutes().toString().padStart(2, '0')}`
 }
 
 export default function AgendaView({ events }: { events: SanityEvent[] }) {
@@ -77,7 +81,8 @@ export default function AgendaView({ events }: { events: SanityEvent[] }) {
       ) : (
         <div className="flex flex-col divide-y divide-zinc-200">
           {upcoming.map(ev => {
-            const { label, time } = fmtDate(ev.date)
+            const { label } = fmtDate(ev.date)
+            const time = ev.endDate ? `${fmtTime(ev.date)} - ${fmtTime(ev.endDate)}` : fmtTime(ev.date)
             const tarif = ev.tarif ? `${ev.tarif}${ev.surReservation ? ' sur réservation' : ''}` : null
             const details = [
               ev.intervenant ? `avec ${ev.intervenant}` : null,
@@ -150,7 +155,7 @@ export default function AgendaView({ events }: { events: SanityEvent[] }) {
                   <div className="mt-4 sm:ml-[9.5rem] flex flex-col sm:flex-row gap-4 sm:gap-8">
                     {ev.image?.asset?.url && (
                       <div
-                        className="relative w-full max-w-sm sm:w-80 shrink-0 rounded-lg overflow-hidden mx-auto sm:mx-0"
+                        className="relative w-40 max-w-[50%] sm:w-48 shrink-0 rounded-lg overflow-hidden mx-auto sm:mx-0"
                         style={{
                           aspectRatio: ev.image.asset.metadata
                             ? `${ev.image.asset.metadata.dimensions.width} / ${ev.image.asset.metadata.dimensions.height}`
@@ -161,7 +166,7 @@ export default function AgendaView({ events }: { events: SanityEvent[] }) {
                           src={ev.image.asset.url}
                           alt={ev.title}
                           fill
-                          sizes="(min-width: 640px) 20rem, 90vw"
+                          sizes="12rem"
                           className="object-contain"
                         />
                       </div>
@@ -169,6 +174,17 @@ export default function AgendaView({ events }: { events: SanityEvent[] }) {
                     {ev.description && ev.description.length > 0 && (
                       <div className="text-zinc-600 text-base leading-relaxed flex flex-col gap-2">
                         <PortableText value={ev.description} />
+                        {ev.yurplanUrl && (
+                          <a
+                            href={ev.yurplanUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="font-fontjek text-base sm:text-lg border-b border-zinc-400 pb-0.5 text-black hover:text-green hover:border-green transition-colors w-fit mt-2"
+                          >
+                            Inscription
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>
