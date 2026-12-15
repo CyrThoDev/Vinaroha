@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     )
   }
 
-  const { type, formule, duree, nom, email, telephone, message, website } = await req.json()
+  const { type, formule, duree, prix, nom, destinataire, envoiDirect, destinataireEmail, email, telephone, message, website } = await req.json()
 
   // Honeypot : champ invisible qui ne doit jamais être rempli par un humain
   if (typeof website === 'string' && website.trim()) {
@@ -50,6 +50,12 @@ export async function POST(req: Request) {
   if (typeof type !== 'string' || !TYPES[type]) {
     return NextResponse.json({ error: 'Type de demande invalide.' }, { status: 400 })
   }
+  if (type === 'offrir' && (typeof destinataire !== 'string' || !destinataire.trim())) {
+    return NextResponse.json({ error: 'Le nom du destinataire est requis.' }, { status: 400 })
+  }
+  if (type === 'offrir' && envoiDirect && (typeof destinataireEmail !== 'string' || !EMAIL_REGEX.test(destinataireEmail))) {
+    return NextResponse.json({ error: 'Email du destinataire invalide.' }, { status: 400 })
+  }
 
   const apiKey = process.env.BREVO_API_KEY
   if (!apiKey) {
@@ -60,6 +66,13 @@ export async function POST(req: Request) {
     { label: 'Formule', value: escapeHtml(FORMULES[formule]) },
     { label: 'Durée', value: escapeHtml(duree) },
     { label: 'Type', value: escapeHtml(TYPES[type]) },
+    ...(typeof prix === 'string' && prix.trim() ? [{ label: 'Prix', value: escapeHtml(prix) }] : []),
+    ...(type === 'offrir' ? [{ label: 'Offert à', value: escapeHtml(destinataire) }] : []),
+    ...(type === 'offrir' && envoiDirect
+      ? [{ label: 'Envoi du bon', value: `Directement à ${escapeHtml(destinataire)} (${escapeHtml(destinataireEmail)})` }]
+      : type === 'offrir'
+        ? [{ label: 'Envoi du bon', value: 'Remis en main propre par l&#39;acheteur' }]
+        : []),
   ]
 
   const teamLayout = {
@@ -106,7 +119,7 @@ export async function POST(req: Request) {
     title: 'Votre demande a bien été envoyée',
     intro: `Bonjour ${escapeHtml(nom)},<br/>Nous avons bien reçu votre demande. Voici un récapitulatif :`,
     rows: recapRows,
-    outro: "Delphine revient vers vous très vite à cette adresse.<br/>À bientôt,<br/>L'équipe Vin'Aroha",
+    outro: `${type === 'offrir' && envoiDirect ? `Avant tout envoi du bon cadeau à ${escapeHtml(destinataire)}, nous vous recontacterons pour confirmer les détails avec vous.<br/><br/>` : ''}L'équipe revient vers vous très vite à cette adresse.<br/>À bientôt,<br/>L'équipe Vin'Aroha`,
   }
 
   await fetch(BREVO_EMAIL_URL, {
@@ -118,7 +131,7 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       sender: { name: "Vin'Aroha", email: DEST_EMAIL },
       to: [{ email, name: nom }],
-      subject: 'Votre demande a bien été envoyée — Vin\'Aroha',
+      subject: `Votre demande — ${FORMULES[formule]} — Vin'Aroha`,
       htmlContent: renderEmailLayout(clientLayout),
       textContent: renderEmailText(clientLayout),
     }),

@@ -73,16 +73,16 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;"
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${COLORS.cream};padding:24px 0;">
   <tr>
     <td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:12px;overflow:hidden;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:24px;overflow:hidden;">
         <tr>
-          <td style="background-color:${COLORS.orange};padding:26px 24px;text-align:center;">
-            <span style="font-family:${FONT};font-size:20px;font-weight:bold;letter-spacing:2px;color:#ffffff;text-transform:uppercase;">&#127863; Vin&#39;Aroha</span>
+          <td style="background-color:${COLORS.yellow};padding:30px 24px 38px;text-align:center;border-radius:0 0 40px 40px;">
+            <img src="https://vinaroha.vercel.app/logo-email-badge.png" width="110" height="110" alt="Vin'Aroha — Cave à vins, Mimizan" style="display:inline-block;width:110px;height:110px;border:0;" />
           </td>
         </tr>
         <tr>
           <td style="padding:32px 28px;">
-            ${eyebrow ? `<p style="margin:0 0 8px;font-family:${FONT};font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:${COLORS.green};">${escapeHtml(eyebrow)}</p>` : ''}
-            <h1 style="margin:0 0 16px;font-family:${FONT};font-size:23px;line-height:1.3;color:${COLORS.dark};">${escapeHtml(title)}</h1>
+            ${eyebrow ? `<p style="margin:0 0 8px;font-family:${FONT};font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:${COLORS.dark};">${escapeHtml(eyebrow)}</p>` : ''}
+            <h1 style="margin:0 0 16px;font-family:${FONT};font-size:25px;font-weight:bold;letter-spacing:0.5px;text-transform:uppercase;line-height:1.3;color:${COLORS.dark};">${escapeHtml(title)}</h1>
             ${intro ? `<p style="margin:0 0 20px;font-family:${FONT};font-size:15px;line-height:1.6;color:#4b4b4b;">${intro}</p>` : ''}
             ${rowsHtml ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:${message ? '20' : '4'}px;">${rowsHtml}</table>` : ''}
             ${message ? `
@@ -91,8 +91,8 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;"
             ${ctaLabel && ctaUrl ? `
             <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px;">
               <tr>
-                <td style="border-radius:8px;background-color:${COLORS.green};">
-                  <a href="${ctaUrl}" style="display:inline-block;padding:12px 26px;font-family:${FONT};font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;text-transform:uppercase;letter-spacing:0.5px;">${escapeHtml(ctaLabel)}</a>
+                <td style="border-radius:999px;background-color:${COLORS.yellow};">
+                  <a href="${ctaUrl}" style="display:inline-block;padding:12px 26px;font-family:${FONT};font-size:14px;font-weight:bold;color:${COLORS.dark};text-decoration:none;text-transform:uppercase;letter-spacing:0.5px;">${escapeHtml(ctaLabel)}</a>
                 </td>
               </tr>
             </table>` : ''}
