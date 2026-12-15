@@ -16,6 +16,9 @@ export function CommandeForm({ type, offres }: CommandeFormProps) {
   const [formule, setFormule] = useState(formules[0].value)
   const [duree, setDuree] = useState<DureeMois>(DUREES[0].mois)
   const [nom, setNom] = useState('')
+  const [destinataire, setDestinataire] = useState('')
+  const [envoiDirect, setEnvoiDirect] = useState(false)
+  const [destinataireEmail, setDestinataireEmail] = useState('')
   const [email, setEmail] = useState('')
   const [telephone, setTelephone] = useState('')
   const [message, setMessage] = useState('')
@@ -33,7 +36,7 @@ export function CommandeForm({ type, offres }: CommandeFormProps) {
     const res = await fetch('/api/box-commande', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, formule, duree: dureeActuelle.label, nom, email, telephone, message, website }),
+      body: JSON.stringify({ type, formule, duree: dureeActuelle.label, prix: prixAffiche(formuleActuelle.offre, duree), nom, destinataire, envoiDirect, destinataireEmail, email, telephone, message, website }),
     })
     const data = await res.json()
 
@@ -154,6 +157,40 @@ export function CommandeForm({ type, offres }: CommandeFormProps) {
               disabled={status === 'loading'}
               className="px-4 py-3 rounded-lg border border-zinc-200 focus:outline-none focus:border-yellow disabled:opacity-60"
             />
+            {type === 'offrir' && (
+              <>
+                <input
+                  type="text"
+                  value={destinataire}
+                  onChange={(e) => setDestinataire(e.target.value)}
+                  placeholder="Nom de la personne à qui vous offrez la box"
+                  required
+                  disabled={status === 'loading'}
+                  className="px-4 py-3 rounded-lg border border-zinc-200 focus:outline-none focus:border-yellow disabled:opacity-60"
+                />
+                <label className="flex items-center gap-2 text-zinc-700 px-1">
+                  <input
+                    type="checkbox"
+                    checked={envoiDirect}
+                    onChange={(e) => setEnvoiDirect(e.target.checked)}
+                    disabled={status === 'loading'}
+                    className="accent-yellow"
+                  />
+                  Envoyer le bon cadeau directement à la personne
+                </label>
+                {envoiDirect && (
+                  <input
+                    type="email"
+                    value={destinataireEmail}
+                    onChange={(e) => setDestinataireEmail(e.target.value)}
+                    placeholder="Email de la personne à qui vous offrez la box"
+                    required
+                    disabled={status === 'loading'}
+                    className="px-4 py-3 rounded-lg border border-zinc-200 focus:outline-none focus:border-yellow disabled:opacity-60"
+                  />
+                )}
+              </>
+            )}
             <input
               type="email"
               value={email}
