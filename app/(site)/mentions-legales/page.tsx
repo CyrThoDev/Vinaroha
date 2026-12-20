@@ -121,7 +121,7 @@ export default function MentionsLegalesPage() {
 
           <p className="  mt-2">
             Ce site n&apos;utilise pas Google Analytics. Google Search Console est utilisé uniquement pour le référencement du site et ne dépose aucun cookie chez les visiteurs.
-            Brevo est utilisé pour l&apos;envoi de la newsletter via une API — aucun cookie n&apos;est déposé sur votre navigateur lors de votre inscription.
+            Brevo est utilisé pour l&apos;envoi de la newsletter via une API - aucun cookie n&apos;est déposé sur votre navigateur lors de votre inscription.
           </p>
 
           <h3 className="font-urbanist text-lg font-black uppercase tracking-wide text-black mt-4">Gérer vos préférences</h3>

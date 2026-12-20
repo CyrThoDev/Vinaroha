@@ -42,7 +42,7 @@ export const eventSchema = defineType({
       name: 'intervenant',
       title: 'Intervenant',
       type: 'string',
-      description: 'Ex : Antonin Béraut — affiché "avec [nom]"',
+      description: 'Ex : Antonin Béraut - affiché "avec [nom]"',
     }),
     defineField({
       name: 'tarif',

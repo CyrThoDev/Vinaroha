@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
 import { proPageQuery, siteSettingsQuery, mergeSections } from '@/sanity/lib/queries'
 import type { ProPageData } from '@/sanity/lib/queries'
+import { ogImageFromSanity } from '@/app/lib/seo'
 import { ProHero } from './ProHero'
 import { Avantages } from './Avantages'
 import { Offre } from './Offre'
@@ -13,10 +14,15 @@ import { Asset } from '@/app/components/Asset'
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
-  title: 'Professionnels & Restaurateurs',
-  description:
-    "Vous êtes restaurateur ou professionnel ? Vin'Aroha vous accompagne avec une sélection de vins bio et biodynamiques, des tarifs pro et un suivi personnalisé.",
+export async function generateMetadata(): Promise<Metadata> {
+  const raw = await client.fetch<Record<string, unknown> | null>(proPageQuery as string).catch(() => null)
+  const page = raw ? mergeSections<ProPageData>(raw) : null
+  return {
+    title: 'Professionnels & Restaurateurs',
+    description:
+      "Vous êtes restaurateur ou professionnel ? Vin'Aroha vous accompagne avec une sélection de vins bio et biodynamiques, des tarifs pro et un suivi personnalisé.",
+    openGraph: { images: ogImageFromSanity(page?.image?.asset?.url) },
+  }
 }
 
 export default async function ProPage() {

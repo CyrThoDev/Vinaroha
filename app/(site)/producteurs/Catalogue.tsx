@@ -93,7 +93,7 @@ export function Catalogue({ producteurs, icons }: CatalogueProps) {
     [presentGroupKeys]
   )
 
-  // Sous-ensemble de la catégorie active, avant application des filtres de 2e niveau —
+  // Sous-ensemble de la catégorie active, avant application des filtres de 2e niveau -
   // sert de base pour calculer dynamiquement les options disponibles (région, style, etc).
   const dansCategorie = useMemo(
     () => producteurs.filter(p => !categorie || groupOf(p.typeArticle) === categorie),
@@ -166,7 +166,7 @@ export function Catalogue({ producteurs, icons }: CatalogueProps) {
           Ce que nous avons en rayon
         </h2>
 
-        {/* Niveau 1 — grands boutons de catégorie, premier choix du visiteur */}
+        {/* Niveau 1 - grands boutons de catégorie, premier choix du visiteur */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8">
           <button
             onClick={() => selectionnerCategorie('')}
@@ -193,7 +193,7 @@ export function Catalogue({ producteurs, icons }: CatalogueProps) {
           ))}
         </div>
 
-        {/* Niveau 2 — filtres spécifiques à la catégorie + filtres transversaux */}
+        {/* Niveau 2 - filtres spécifiques à la catégorie + filtres transversaux */}
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <div className="flex flex-col gap-1">
             <input
@@ -258,7 +258,7 @@ export function Catalogue({ producteurs, icons }: CatalogueProps) {
             </select>
           )}
 
-          {/* Région — pertinent pour vins et bulles, affiché dès qu'il y a des valeurs dans la catégorie active */}
+          {/* Région - pertinent pour vins et bulles, affiché dès qu'il y a des valeurs dans la catégorie active */}
           {(categorie === 'vin' || categorie === 'bulles' || categorie === '') && regions.length > 0 && (
             <select
               value={region}
@@ -270,7 +270,7 @@ export function Catalogue({ producteurs, icons }: CatalogueProps) {
             </select>
           )}
 
-          {/* Bio / nature — pertinent pour vins et bulles */}
+          {/* Bio / nature - pertinent pour vins et bulles */}
           {(categorie === 'vin' || categorie === 'bulles' || categorie === '') && (
             <select
               value={certification}
@@ -293,7 +293,7 @@ export function Catalogue({ producteurs, icons }: CatalogueProps) {
           )}
         </div>
 
-        {/* Filtres transversaux — toutes catégories confondues */}
+        {/* Filtres transversaux - toutes catégories confondues */}
         <div className="flex flex-wrap items-center gap-3 mb-12">
           <button
             onClick={reinitialiser}

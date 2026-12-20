@@ -9,7 +9,7 @@ export const homePageSchema = defineType({
   fields: [
     defineField({
       name: 'heroCave',
-      title: 'Hero — Poussez la porte de notre cave',
+      title: 'Hero - Poussez la porte de notre cave',
       type: 'object',
       description: "Grande section d'ouverture de la page d'accueil (photo + titre + texte + bouton vers la Cave).",
       fields: [
@@ -21,14 +21,14 @@ export const homePageSchema = defineType({
     }),
     defineField({
       name: 'caveEtHalles',
-      title: 'Présentation — La Cave & Les Halles',
+      title: 'Présentation - La Cave & Les Halles',
       type: 'object',
       description: "Section de la page d'accueil qui présente les deux adresses (texte + photo de chacune).",
       fields: [
-        defineField({ name: 'caveTexte', title: 'Texte — La Cave', type: 'text', rows: 3 }),
-        defineField({ name: 'cavePhoto', title: 'Photo — La Cave', type: 'image', options: { hotspot: true } }),
-        defineField({ name: 'hallesTexte', title: 'Texte — Les Halles', type: 'text', rows: 3 }),
-        defineField({ name: 'hallesPhoto', title: 'Photo — Les Halles', type: 'image', options: { hotspot: true } }),
+        defineField({ name: 'caveTexte', title: 'Texte - La Cave', type: 'text', rows: 3 }),
+        defineField({ name: 'cavePhoto', title: 'Photo - La Cave', type: 'image', options: { hotspot: true } }),
+        defineField({ name: 'hallesTexte', title: 'Texte - Les Halles', type: 'text', rows: 3 }),
+        defineField({ name: 'hallesPhoto', title: 'Photo - Les Halles', type: 'image', options: { hotspot: true } }),
       ],
     }),
     defineField({
@@ -45,7 +45,7 @@ export const homePageSchema = defineType({
     }),
     defineField({
       name: 'agendaAffiche',
-      title: 'Affiche — Les prochaines dates',
+      title: 'Affiche - Les prochaines dates',
       type: 'image',
       options: { hotspot: true },
       description: "Visuel affiché dans la section « Les prochaines dates » de la page d'accueil, indépendant de l'affiche des événements.",
@@ -60,7 +60,7 @@ export const homePageSchema = defineType({
     }),
     defineField({
       name: 'coupsDeCoeurFond',
-      title: 'Image de fond — Nos coups de cœur',
+      title: 'Image de fond - Nos coups de cœur',
       type: 'image',
       options: { hotspot: true },
       description: "Visuel affiché en fond (semi-transparent) de la section « Nos coups de cœur ».",

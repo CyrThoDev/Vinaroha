@@ -22,7 +22,7 @@ export function Temoignage({ temoignages }: TemoignageProps) {
           <p className="text-base md:text-lg text-zinc-800 leading-relaxed -mt-4 md:whitespace-nowrap">
             {citation}
           </p>
-          {auteur && <p className="text-base text-zinc-500 mt-3">— {auteur}</p>}
+          {auteur && <p className="text-base text-zinc-500 mt-3">- {auteur}</p>}
         </div>
       </section>
     )
@@ -35,7 +35,7 @@ export function Temoignage({ temoignages }: TemoignageProps) {
           <div key={t.auteur ?? i} className="flex flex-col items-center text-center gap-4">
             <span className="font-black text-4xl text-zinc-300 leading-none" aria-hidden="true">&ldquo;</span>
             <p className="text-zinc-700 leading-relaxed">{t.citation}</p>
-            {t.auteur && <p className="text-zinc-500 mt-auto">— {t.auteur}</p>}
+            {t.auteur && <p className="text-zinc-500 mt-auto">- {t.auteur}</p>}
           </div>
         ))}
       </div>

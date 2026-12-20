@@ -3,7 +3,7 @@ import { HeartIcon } from '@sanity/icons'
 
 export const evenementsPageHeroSchema = defineType({
   name: 'evenementsPageHero',
-  title: 'Page Vos Événements & Cadeaux — En-tête',
+  title: 'Page Vos Événements & Cadeaux - En-tête',
   type: 'document',
   icon: HeartIcon,
   fields: [
@@ -16,7 +16,7 @@ export const evenementsPageHeroSchema = defineType({
 
 export const evenementsPageSectionsSchema = defineType({
   name: 'evenementsPageSections',
-  title: 'Page Vos Événements & Cadeaux — Sections',
+  title: 'Page Vos Événements & Cadeaux - Sections',
   type: 'document',
   icon: HeartIcon,
   fields: [
@@ -49,7 +49,7 @@ export const evenementsPageSectionsSchema = defineType({
 
 export const evenementsPageCommentCaMarcheSchema = defineType({
   name: 'evenementsPageCommentCaMarche',
-  title: 'Page Vos Événements & Cadeaux — Comment ça se passe',
+  title: 'Page Vos Événements & Cadeaux - Comment ça se passe',
   type: 'document',
   icon: HeartIcon,
   fields: [
@@ -73,7 +73,7 @@ export const evenementsPageCommentCaMarcheSchema = defineType({
 
 export const evenementsPageBandeauSchema = defineType({
   name: 'evenementsPageBandeau',
-  title: 'Page Vos Événements & Cadeaux — Bandeau photo',
+  title: 'Page Vos Événements & Cadeaux - Bandeau photo',
   type: 'document',
   icon: HeartIcon,
   fields: [

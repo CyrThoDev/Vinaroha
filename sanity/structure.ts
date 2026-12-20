@@ -24,7 +24,7 @@ const pageFolder = (
     )
 
 export const structure: StructureResolver = async (S, context) => {
-  // Le client du contexte est authentifié avec la session Studio de l'utilisateur connecté —
+  // Le client du contexte est authentifié avec la session Studio de l'utilisateur connecté -
   // contrairement à un client créé à la main ici, qui serait anonyme et ne verrait pas les
   // documents soumis aux règles de permission du projet (ex: "producteur" renvoie 0 en anonyme).
   const client = context.getClient({ apiVersion: '2025-05-25' })

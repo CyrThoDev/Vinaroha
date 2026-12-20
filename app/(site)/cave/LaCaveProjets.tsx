@@ -26,7 +26,7 @@ export function LaCaveProjets({ eyebrow, titre, texte, ctaLabel, ctaLien, projet
 
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
-        {/* Col gauche — texte, CTA, illustration */}
+        {/* Col gauche - texte, CTA, illustration */}
         <div className="flex flex-col gap-4">
           <p className="font-black uppercase text-xs md:text-sm tracking-wide text-orange">
             {eyebrow ?? 'Pour vos moments à partager'}
@@ -49,7 +49,7 @@ export function LaCaveProjets({ eyebrow, titre, texte, ctaLabel, ctaLien, projet
           </div>
         </div>
 
-        {/* Col droite — liste numérotée */}
+        {/* Col droite - liste numérotée */}
         <div className="flex flex-col divide-y divide-zinc-900/10 border-t border-zinc-900/10">
           {items.map((p, i) => (
             <Link

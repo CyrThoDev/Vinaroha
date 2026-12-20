@@ -63,7 +63,7 @@ export function CommandeForm({ type, offres }: CommandeFormProps) {
     <div className="flex flex-col gap-10">
       <form onSubmit={handleSubmit} className="max-w-5xl flex flex-col gap-8">
 
-      {/* Piège anti-robots — invisible et ignoré par les humains */}
+      {/* Piège anti-robots - invisible et ignoré par les humains */}
       <input
         type="text"
         value={website}
@@ -76,7 +76,7 @@ export function CommandeForm({ type, offres }: CommandeFormProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
 
-        {/* Colonne gauche — formule et durée */}
+        {/* Colonne gauche - formule et durée */}
         <div className="flex flex-col gap-8">
 
           {/* Formule */}
@@ -142,7 +142,7 @@ export function CommandeForm({ type, offres }: CommandeFormProps) {
 
         </div>
 
-        {/* Colonne droite — coordonnées, récapitulatif, envoi */}
+        {/* Colonne droite - coordonnées, récapitulatif, envoi */}
         <div className="flex flex-col gap-8">
 
           {/* Coordonnées */}

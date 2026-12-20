@@ -30,7 +30,7 @@ export function ProchainesDates({ events, posterUrl }: ProchainesDatesProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
 
-          {/* Col gauche — affiche gérée depuis la page d'accueil */}
+          {/* Col gauche - affiche gérée depuis la page d'accueil */}
           <div className="relative aspect-square overflow-hidden rounded-sm ">
             {posterUrl ? (
               <Image src={posterUrl} alt="Les prochaines dates" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
@@ -39,7 +39,7 @@ export function ProchainesDates({ events, posterUrl }: ProchainesDatesProps) {
             )}
           </div>
 
-          {/* Col droite — liste + CTA */}
+          {/* Col droite - liste + CTA */}
           <div className="flex flex-col">
             <div className="divide-y divide-white/20">
               {events.length > 0 ? events.map((ev) => {

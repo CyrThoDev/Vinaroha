@@ -3,6 +3,7 @@ import { Fragment } from 'react'
 import { client } from '@/sanity/lib/client'
 import { evenementsPageQuery, mergeSections } from '@/sanity/lib/queries'
 import type { EvenementsPageData, EvenementsSection } from '@/sanity/lib/queries'
+import { ogImageFromSanity } from '@/app/lib/seo'
 import { Asset } from '@/app/components/Asset'
 import { ProRestaurateurs } from '../_components/ProRestaurateurs'
 import { EvenementsHero } from './EvenementsHero'
@@ -12,10 +13,15 @@ import { BandeauPhoto } from './BandeauPhoto'
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
-  title: 'Vos Événements & Cadeaux',
-  description:
-    "Privatisation de la cave, mariages et réceptions, cadeaux et entreprises : Vin'Aroha vous accompagne pour tous vos événements autour du vin.",
+export async function generateMetadata(): Promise<Metadata> {
+  const raw = await client.fetch<Record<string, unknown> | null>(evenementsPageQuery as string).catch(() => null)
+  const page = raw ? mergeSections<EvenementsPageData>(raw) : null
+  return {
+    title: 'Vos Événements & Cadeaux',
+    description:
+      "Privatisation de la cave, mariages et réceptions, cadeaux et entreprises : Vin'Aroha vous accompagne pour tous vos événements autour du vin.",
+    openGraph: { images: ogImageFromSanity(page?.image?.asset?.url) },
+  }
 }
 
 const SECTIONS_DEFAUT: EvenementsSection[] = [

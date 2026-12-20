@@ -28,7 +28,7 @@ export function PageHero({
   return (
     <section className=" relative">
 
-      {/* Fond rectangle SVG pleine largeur — étiré pour garder les vagues du haut et du bas sans recadrage */}
+      {/* Fond rectangle SVG pleine largeur - étiré pour garder les vagues du haut et du bas sans recadrage */}
       <div className={`w-full ${largeMobile ? 'h-80' : 'h-64'} md:h-120 overflow-hidden`}>
         <Asset
           name="rectangle"
@@ -50,7 +50,7 @@ export function PageHero({
       <div className="absolute inset-0 flex items-center">
         <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 items-center">
 
-          {/* Col gauche — titre + description */}
+          {/* Col gauche - titre + description */}
           <div className="flex flex-col gap-5 px-2 md:px-6">
             {eyebrow && (
               <p className={`font-accent uppercase text-2xl md:text-3xl relative z-10 ${lightText ? 'text-white/90' : 'text-zinc-900'}`}>
@@ -76,7 +76,7 @@ export function PageHero({
             </p>
           </div>
 
-          {/* Col droite — image */}
+          {/* Col droite - image */}
           <div className={`hidden md:flex items-center justify-center px-8 ${imageVerticalPadding}`}>
             {imageUrl ? (
               <Asset

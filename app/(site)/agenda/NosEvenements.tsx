@@ -72,7 +72,7 @@ function CtaLink({ ev }: { ev: Evenement }) {
   )
 }
 
-// Carte empilée (photo en haut, texte centré dessous) — utilisée en desktop pour les catégories sans lien.
+// Carte empilée (photo en haut, texte centré dessous) - utilisée en desktop pour les catégories sans lien.
 function CarteEmpilee({ ev }: { ev: Evenement }) {
   return (
     <div className="flex flex-col items-center text-center gap-3 min-w-0">
@@ -84,7 +84,7 @@ function CarteEmpilee({ ev }: { ev: Evenement }) {
   )
 }
 
-// Carte horizontale (photo à gauche, texte à droite) — utilisée en mobile pour toutes les catégories, et en desktop pour celles avec lien.
+// Carte horizontale (photo à gauche, texte à droite) - utilisée en mobile pour toutes les catégories, et en desktop pour celles avec lien.
 function CarteHorizontale({ ev }: { ev: Evenement }) {
   return (
     <div className="flex items-center gap-4">
@@ -116,12 +116,12 @@ export function NosEvenements({ titre, evenements }: NosEvenementsProps) {
           {titre ?? 'Nos événements'}
         </h2>
 
-        {/* Mobile — liste une colonne, même mise en forme pour toutes les catégories */}
+        {/* Mobile - liste une colonne, même mise en forme pour toutes les catégories */}
         <div className="flex flex-col gap-8 md:hidden">
           {items.map((ev, i) => <CarteHorizontale key={ev.label ?? i} ev={ev} />)}
         </div>
 
-        {/* Desktop — grille centrée pour les catégories sans lien, rangée centrée pour celles avec lien */}
+        {/* Desktop - grille centrée pour les catégories sans lien, rangée centrée pour celles avec lien */}
         <div className="hidden md:flex md:flex-col md:gap-10 lg:gap-14">
           <div className="grid grid-cols-3 gap-x-6 lg:gap-x-8">
             {sansLien.map((ev, i) => <CarteEmpilee key={ev.label ?? i} ev={ev} />)}

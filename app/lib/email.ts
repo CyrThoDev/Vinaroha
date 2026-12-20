@@ -75,8 +75,8 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;"
     <td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:24px;overflow:hidden;">
         <tr>
-          <td style="background-color:${COLORS.yellow};padding:30px 24px 38px;text-align:center;border-radius:0 0 40px 40px;">
-            <img src="https://vinaroha.vercel.app/logo-email-badge.png" width="110" height="110" alt="Vin'Aroha — Cave à vins, Mimizan" style="display:inline-block;width:110px;height:110px;border:0;" />
+          <td style="background-color:#ffffff;padding:30px 24px 24px;text-align:center;border-radius:0 0 40px 40px;">
+            <img src="https://vinaroha.vercel.app/logo-email-badge.png" width="150" height="150" alt="Vin'Aroha - Cave à vins, Mimizan" style="display:inline-block;width:150px;height:150px;border:0;" />
           </td>
         </tr>
         <tr>
@@ -87,12 +87,12 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;"
             ${rowsHtml ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:${message ? '20' : '4'}px;">${rowsHtml}</table>` : ''}
             ${message ? `
             <p style="margin:20px 0 6px;font-family:${FONT};font-size:13px;font-weight:bold;color:#8a8a8a;text-transform:uppercase;letter-spacing:0.5px;">${escapeHtml(message.label)}</p>
-            <div style="background-color:${COLORS.cream};border-left:3px solid ${COLORS.yellow};padding:14px 18px;border-radius:6px;font-family:${FONT};font-size:14px;line-height:1.6;color:#4b4b4b;">${message.value}</div>` : ''}
+            <div style="background-color:${COLORS.cream};border-left:3px solid ${COLORS.dark};padding:14px 18px;border-radius:6px;font-family:${FONT};font-size:14px;line-height:1.6;color:#4b4b4b;">${message.value}</div>` : ''}
             ${ctaLabel && ctaUrl ? `
             <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px;">
               <tr>
-                <td style="border-radius:999px;background-color:${COLORS.yellow};">
-                  <a href="${ctaUrl}" style="display:inline-block;padding:12px 26px;font-family:${FONT};font-size:14px;font-weight:bold;color:${COLORS.dark};text-decoration:none;text-transform:uppercase;letter-spacing:0.5px;">${escapeHtml(ctaLabel)}</a>
+                <td style="border-radius:999px;background-color:${COLORS.dark};">
+                  <a href="${ctaUrl}" style="display:inline-block;padding:12px 26px;font-family:${FONT};font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;text-transform:uppercase;letter-spacing:0.5px;">${escapeHtml(ctaLabel)}</a>
                 </td>
               </tr>
             </table>` : ''}
@@ -103,7 +103,7 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;"
           <td style="background-color:${COLORS.dark};padding:20px 24px;text-align:center;">
             <p style="margin:0 0 4px;font-family:${FONT};font-size:12px;color:#ffffff;">Vin&#39;Aroha &middot; 10 Rue de la Poste, Halles Mimizan-Plage</p>
             <p style="margin:0;font-family:${FONT};font-size:12px;">
-              <a href="mailto:contact@vinaroha.com" style="color:${COLORS.yellow};text-decoration:none;">contact@vinaroha.com</a>
+              <a href="mailto:contact@vinaroha.com" style="color:#ffffff;text-decoration:underline;">contact@vinaroha.com</a>
             </p>
           </td>
         </tr>

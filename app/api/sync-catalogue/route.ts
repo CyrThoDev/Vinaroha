@@ -8,15 +8,15 @@ import { writeClient } from '@/sanity/lib/writeClient'
 //
 // Toutes les écritures sont regroupées dans une seule transaction Sanity : peu importe le
 // nombre de lignes synchronisées, ça ne déclenche qu'un seul webhook de revalidation côté site
-// (cf incident ISR writes Vercel — une écriture par ligne aurait reproduit le même problème).
+// (cf incident ISR writes Vercel - une écriture par ligne aurait reproduit le même problème).
 //
 // Côté Apps Script, seules les lignes dont le contenu a changé depuis la dernière synchro sont
-// envoyées (empreinte stockée dans une colonne "Sync (auto)" du Sheet) — "row" dans chaque ligne
+// envoyées (empreinte stockée dans une colonne "Sync (auto)" du Sheet) - "row" dans chaque ligne
 // reçue ici est donc le vrai numéro de ligne dans le Sheet, pas une position dans ce tableau.
 
 type SheetRow = {
   row?: number // numéro de ligne réel dans le Sheet, fourni par Apps Script (synchro partielle : seules les lignes modifiées sont envoyées)
-  id?: string // identifiant stable assigné une fois pour toutes par Apps Script à cette ligne — ne change jamais, même si le nom est modifié
+  id?: string // identifiant stable assigné une fois pour toutes par Apps Script à cette ligne - ne change jamais, même si le nom est modifié
   nom?: string
   typeArticle?: string
   region?: string
@@ -75,7 +75,7 @@ type ExistingDoc = {
 }
 
 // Détecte les régions "presque identiques" (même texte une fois les accents/tirets/espaces
-// neutralisés) mais orthographiées différemment — ex: "Sud-Ouest" vs "Sud Ouest", ou les 3
+// neutralisés) mais orthographiées différemment - ex: "Sud-Ouest" vs "Sud Ouest", ou les 3
 // variantes de "Nouvelle-Zélande" qu'on a trouvées dans le catalogue, qui fragmentaient le
 // filtre région du site en plusieurs catégories au lieu d'une seule.
 function normalizeRegion(s: string): string {
@@ -95,7 +95,7 @@ function descriptionText(doc: ExistingDoc | undefined): string {
 
 // Compare l'état actuel du document Sanity (avant écriture) aux champs qui vont être écrits, pour
 // que Delphine voie précisément ce qu'une synchro va changer avant de la valider (étape de
-// prévisualisation) — jamais juste "X lignes modifiées" sans savoir quoi.
+// prévisualisation) - jamais juste "X lignes modifiées" sans savoir quoi.
 function buildFieldChanges(old: ExistingDoc | undefined, p: {
   nom: string
   typeArticle: string
@@ -104,18 +104,18 @@ function buildFieldChanges(old: ExistingDoc | undefined, p: {
   const changes: string[] = []
 
   if ((old?.name ?? '') !== p.nom) {
-    changes.push(`nom : "${old?.name || '—'}" → "${p.nom}"`)
+    changes.push(`nom : "${old?.name || '-'}" → "${p.nom}"`)
   }
   if ((old?.typeArticle ?? '') !== p.typeArticle) {
-    changes.push(`type : "${old?.typeArticle || '—'}" → "${p.typeArticle}"`)
+    changes.push(`type : "${old?.typeArticle || '-'}" → "${p.typeArticle}"`)
   }
   const newRegion = (p.patchFields.region as string) || ''
   if ((old?.region ?? '') !== newRegion) {
-    changes.push(`région : "${old?.region || '—'}" → "${newRegion || '—'}"`)
+    changes.push(`région : "${old?.region || '-'}" → "${newRegion || '-'}"`)
   }
   const newAppellation = (p.patchFields.appellationPrincipale as string) || ''
   if ((old?.appellationPrincipale ?? '') !== newAppellation) {
-    changes.push(`appellation : "${old?.appellationPrincipale || '—'}" → "${newAppellation || '—'}"`)
+    changes.push(`appellation : "${old?.appellationPrincipale || '-'}" → "${newAppellation || '-'}"`)
   }
 
   const oldCerts = new Set(old?.certifications ?? [])
@@ -156,29 +156,29 @@ export async function POST(req: NextRequest) {
   const seenSlugs = new Set<string>()
 
   rows.forEach((row, i) => {
-    const line = row.row ?? i + 2 // ligne réelle dans le Sheet (1 = en-têtes) — fournie par Apps Script
+    const line = row.row ?? i + 2 // ligne réelle dans le Sheet (1 = en-têtes) - fournie par Apps Script
     const nom = row.nom?.trim()
 
     if (!nom) {
-      errors.push({ row: line, message: 'Nom catalogue manquant — ligne ignorée.' })
+      errors.push({ row: line, message: 'Nom catalogue manquant - ligne ignorée.' })
       return
     }
 
     const typeRaw = row.typeArticle?.trim().toUpperCase()
     const typeArticle = typeRaw ? TYPE_ARTICLE_MAP[typeRaw] : undefined
     if (typeRaw && !typeArticle) {
-      errors.push({ row: line, message: `"${nom}" : Type article "${row.typeArticle}" inconnu — ligne ignorée. Types valides : ${Object.keys(TYPE_ARTICLE_MAP).join(', ')}.` })
+      errors.push({ row: line, message: `"${nom}" : Type article "${row.typeArticle}" inconnu - ligne ignorée. Types valides : ${Object.keys(TYPE_ARTICLE_MAP).join(', ')}.` })
       return
     }
     if (!typeArticle) {
-      errors.push({ row: line, message: `"${nom}" : Type article manquant — ligne ignorée.` })
+      errors.push({ row: line, message: `"${nom}" : Type article manquant - ligne ignorée.` })
       return
     }
 
     // Même nom + même type = doublon probable (erreur de saisie dans le Sheet) → signalé, ligne ignorée.
     const nameTypeKey = slugify(`${nom}-${typeArticle}`)
     if (seenSlugs.has(nameTypeKey)) {
-      errors.push({ row: line, message: `Doublon détecté pour "${nom}" (même nom et même type qu'une ligne précédente) — ligne ignorée.` })
+      errors.push({ row: line, message: `Doublon détecté pour "${nom}" (même nom et même type qu'une ligne précédente) - ligne ignorée.` })
       return
     }
     seenSlugs.add(nameTypeKey)
@@ -191,13 +191,13 @@ export async function POST(req: NextRequest) {
       row.raisonnee && 'raisonnee',
     ].filter((c): c is string => Boolean(c))
 
-    // L'identité du document Sanity (_id) doit être stable même si le nom change dans le Sheet —
+    // L'identité du document Sanity (_id) doit être stable même si le nom change dans le Sheet -
     // on utilise l'id permanent assigné par Apps Script à la ligne, pas un slug dérivé du nom
     // (sinon renommer un produit créerait une nouvelle fiche au lieu de mettre à jour l'existante).
     const docKey = row.id?.trim() || nameTypeKey
     // Le slug (URL de la fiche) reprend l'identifiant nom+type, pas juste le nom : deux fiches
-    // d'un même domaine (ex: Vin + Armagnac) ont forcément des types différents donc des ids —
-    // et donc des slugs — distincts. slugify(nom) seul créait des collisions (ex: les fiches Vin
+    // d'un même domaine (ex: Vin + Armagnac) ont forcément des types différents donc des ids -
+    // et donc des slugs - distincts. slugify(nom) seul créait des collisions (ex: les fiches Vin
     // et Armagnac de "Château Monluc" avaient toutes les deux le slug "chateau-monluc").
     const slug = docKey
 
@@ -214,7 +214,7 @@ export async function POST(req: NextRequest) {
         typeArticle,
         // "|| ''" et non "|| undefined" : un champ undefined est supprimé par JSON.stringify
         // avant l'envoi à Sanity, donc .set() l'ignore silencieusement et l'ancienne valeur
-        // reste en place — vider la cellule dans le Sheet ne l'aurait alors jamais effacée ici.
+        // reste en place - vider la cellule dans le Sheet ne l'aurait alors jamais effacée ici.
         region: row.region?.trim() || '',
         appellationPrincipale: row.appellation?.trim() || '',
         certifications,
@@ -239,7 +239,7 @@ export async function POST(req: NextRequest) {
 
   // Toutes les régions déjà utilisées ailleurs dans le catalogue (tous producteurs, pas
   // seulement ceux de cette synchro), pour repérer une orthographe différente d'une région
-  // qui existe déjà — sans ça, "Sud-Ouest" et "Sud Ouest" cohabitent et fragmentent le filtre
+  // qui existe déjà - sans ça, "Sud-Ouest" et "Sud Ouest" cohabitent et fragmentent le filtre
   // région du site en plusieurs catégories au lieu d'une seule.
   const allRegions = await writeClient.fetch<string[]>(
     `array::unique(*[_type == "producteur" && defined(region)].region)`
@@ -260,7 +260,7 @@ export async function POST(req: NextRequest) {
     if (known && !known.has(region)) {
       warnings.push({
         row: p.row,
-        message: `"${p.nom}" : la région "${region}" ressemble à "${[...known].join('" / "')}" déjà utilisée ailleurs dans le catalogue — vérifie l'orthographe dans le Sheet avant de valider.`,
+        message: `"${p.nom}" : la région "${region}" ressemble à "${[...known].join('" / "')}" déjà utilisée ailleurs dans le catalogue - vérifie l'orthographe dans le Sheet avant de valider.`,
       })
     }
   }
@@ -320,7 +320,7 @@ export async function POST(req: NextRequest) {
     warnings,
     changes,
     // Pour chaque ligne traitée avec succès, l'id permanent à mémoriser côté Sheet (colonne
-    // "ID (auto)") — garantit que les prochaines synchros de cette ligne mettront à jour la
+    // "ID (auto)") - garantit que les prochaines synchros de cette ligne mettront à jour la
     // même fiche Sanity même si le nom change.
     syncedRows: toSync.map((p) => ({ row: p.row, id: p.docKey })),
   })

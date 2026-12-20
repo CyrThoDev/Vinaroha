@@ -29,7 +29,7 @@ export function AgeBanner() {
   // Le bandeau orange du footer porte déjà la mention légale une fois l'âge confirmé
   if (state === 'confirmed') return null
 
-  // Refus — message de redirection
+  // Refus - message de redirection
   if (state === 'refused') {
     return (
       <div className="fixed inset-0 z-50 bg-background flex flex-col items-center justify-center gap-6 px-6 text-center">

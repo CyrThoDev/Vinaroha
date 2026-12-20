@@ -76,9 +76,9 @@ export async function POST(req: Request) {
   ]
 
   const teamLayout = {
-    preheader: `${TYPES[type]} — ${FORMULES[formule]} (${duree})`,
+    preheader: `${TYPES[type]} - ${FORMULES[formule]} (${duree})`,
     eyebrow: 'Nouvelle commande Box',
-    title: `${TYPES[type]} — ${FORMULES[formule]}`,
+    title: `${TYPES[type]} - ${FORMULES[formule]}`,
     rows: [
       ...recapRows,
       { label: 'Nom', value: escapeHtml(nom) },
@@ -100,7 +100,7 @@ export async function POST(req: Request) {
       sender: { name: "Site Vin'Aroha", email: DEST_EMAIL },
       to: [{ email: DEST_EMAIL, name: "Vin'Aroha" }],
       replyTo: { email, name: nom },
-      subject: `${TYPES[type]} — ${FORMULES[formule]} (${duree})`,
+      subject: `${TYPES[type]} - ${FORMULES[formule]} (${duree})`,
       htmlContent: renderEmailLayout(teamLayout),
       textContent: renderEmailText(teamLayout),
     }),
@@ -131,7 +131,7 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       sender: { name: "Vin'Aroha", email: DEST_EMAIL },
       to: [{ email, name: nom }],
-      subject: `Votre demande — ${FORMULES[formule]} — Vin'Aroha`,
+      subject: `Votre demande - ${FORMULES[formule]} - Vin'Aroha`,
       htmlContent: renderEmailLayout(clientLayout),
       textContent: renderEmailText(clientLayout),
     }),

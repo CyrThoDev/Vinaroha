@@ -50,7 +50,7 @@ export function Temoignages({ titre, temoignages }: TemoignagesProps) {
               <span className="font-black text-4xl text-orange leading-none" aria-hidden="true">&ldquo;</span>
               <p className="text-zinc-700 leading-relaxed">{t.citation}</p>
               <p className=" text-zinc-500 mt-auto">
-                — {t.auteur}{t.etablissement ? `, ${t.etablissement}` : ''}
+                - {t.auteur}{t.etablissement ? `, ${t.etablissement}` : ''}
               </p>
             </div>
           ))}

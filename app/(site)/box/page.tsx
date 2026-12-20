@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
 import { boxPageQuery, mergeSections } from '@/sanity/lib/queries'
 import type { BoxPageData } from '@/sanity/lib/queries'
+import { ogImageFromSanity } from '@/app/lib/seo'
 import { PageHero } from '../_components/PageHero'
 import { OffresBox } from './OffresBox'
 import { CommentCaMarche } from './CommentCaMarche'
@@ -10,10 +11,15 @@ import { FAQ } from './FAQ'
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
-  title: 'La Box',
-  description:
-    "La Box Vin'Aroha : chaque mois, une sélection de cuvées dénichées par Delphine, à déguster chez vous ou à offrir.",
+export async function generateMetadata(): Promise<Metadata> {
+  const raw = await client.fetch<Record<string, unknown> | null>(boxPageQuery as string).catch(() => null)
+  const page = raw ? mergeSections<BoxPageData>(raw) : null
+  return {
+    title: 'La Box',
+    description:
+      "La Box Vin'Aroha : chaque mois, une sélection de cuvées dénichées par Delphine, à déguster chez vous ou à offrir.",
+    openGraph: { images: ogImageFromSanity(page?.image?.asset?.url) },
+  }
 }
 
 const DESCRIPTION_DEFAUT = [

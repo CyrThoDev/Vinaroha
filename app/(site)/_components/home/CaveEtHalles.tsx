@@ -27,7 +27,7 @@ export function CaveEtHalles({
       {/* ── Hero full-bleed : image + texte ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 md:gap-8 items-center relative">
 
-        {/* Image — plein bord gauche, aucune contrainte de largeur */}
+        {/* Image - plein bord gauche, aucune contrainte de largeur */}
         <Asset
           name="topandbottom"
           imageUrl={photoUrl ?? '/images/photo_acceuil_hero.png'}
@@ -51,9 +51,9 @@ export function CaveEtHalles({
           </Link>
         </div>
 
-        {/* Badge horaires — cercle centré en flux sur mobile, flottant en absolu dès md */}
+        {/* Badge horaires - cercle centré en flux sur mobile, flottant en absolu dès md */}
         <div className="md:hidden flex items-center justify-center py-6">
-          <div className="w-52 h-52 rounded-full bg-orange text-white flex flex-col items-center justify-center text-center p-5 shadow-xl">
+          <div className="w-64 h-64 rounded-full bg-orange text-white flex flex-col items-center justify-center text-center p-5 shadow-xl">
             <p className="font-accent text-2xl font-bold mb-1">Horaires</p>
             <p className="text-[0.75rem] font-black uppercase  text-white/70 mb-1">Côté Cave</p>
             {horairesCave.length > 0 ? horairesCave.map((p, i) => (
@@ -70,8 +70,8 @@ export function CaveEtHalles({
           </div>
         </div>
 
-        {/* Badge horaires — absolu en bas de la grille hero, dès md */}
-        <div className="hidden md:flex absolute -bottom-10 right-10 translate-y-1/2 w-52 h-52 rounded-full bg-orange text-white flex-col items-center justify-center text-center p-5 shadow-xl z-10">
+        {/* Badge horaires - absolu en bas de la grille hero, dès md */}
+        <div className="hidden md:flex absolute -bottom-10 right-10 translate-y-1/2 w-64 h-64 rounded-full bg-orange text-white flex-col items-center justify-center text-center p-5 shadow-xl z-10">
           <p className="font-accent text-2xl font-bold mb-1">Horaires</p>
           <p className="text-[0.75rem] font-black uppercase  text-white/70 mb-1">Côté Cave</p>
           {horairesCave.length > 0 ? horairesCave.map((p, i) => (
@@ -113,7 +113,7 @@ export function CaveEtHalles({
             />
           </div>
 
-          {/* [2,2] Texte Les Halles — avant sa photo sur mobile, après sur desktop */}
+          {/* [2,2] Texte Les Halles - avant sa photo sur mobile, après sur desktop */}
           <div className="order-3 md:order-4 flex flex-col gap-4 justify-center">
             <span className=" font-urbanist font-bold inline-block bg-yellow rounded-lg  text-lg px-5 py-2.5 text-zinc-900 w-fit">
               Les Halles
@@ -134,7 +134,7 @@ export function CaveEtHalles({
             />
           </div>
 
-          {/* Feuille décorative centrée — visible dès md, la mise en page 2x2 seule justifie son positionnement */}
+          {/* Feuille décorative centrée - visible dès md, la mise en page 2x2 seule justifie son positionnement */}
           <Asset
             name="leaf"
             color="#357d4f"

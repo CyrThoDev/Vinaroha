@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
 import { cavePageQuery, mergeSections, siteSettingsQuery } from '@/sanity/lib/queries'
 import type { CavePageData } from '@/sanity/lib/queries'
+import { ogImageFromSanity } from '@/app/lib/seo'
 import { CaveHero } from './CaveHero'
 import { InfosPratiques } from './InfosPratiques'
 import { VosValeurs } from './VosValeurs'
@@ -15,10 +16,15 @@ import { getGoogleReviews } from '@/app/lib/googlePlaces'
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
-  title: 'La Cave',
-  description:
-    "La cave Vin'Aroha à Mimizan : un lieu de rencontre et de dégustation autour de vins bio et biodynamiques choisis avec soin.",
+export async function generateMetadata(): Promise<Metadata> {
+  const raw = await client.fetch<Record<string, unknown> | null>(cavePageQuery as string).catch(() => null)
+  const page = raw ? mergeSections<CavePageData>(raw) : null
+  return {
+    title: 'La Cave',
+    description:
+      "La cave Vin'Aroha à Mimizan : un lieu de rencontre et de dégustation autour de vins bio et biodynamiques choisis avec soin.",
+    openGraph: { images: ogImageFromSanity(page?.heroImages?.[0]?.asset?.url) },
+  }
 }
 
 type SiteSettings = {
@@ -32,7 +38,7 @@ type SiteSettings = {
   horairesHalles?: Array<{ jours?: string; heures?: string }>
 }
 
-// Fiche Google Business de la cave — volontairement en dur (pas modifiable depuis le Studio).
+// Fiche Google Business de la cave - volontairement en dur (pas modifiable depuis le Studio).
 const GOOGLE_PLACE_ID = 'ChIJUwi7LzKPUw0R4bPDQxb8Iy8'
 
 export default async function CavePage() {

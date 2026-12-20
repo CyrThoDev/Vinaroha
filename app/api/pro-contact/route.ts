@@ -52,7 +52,7 @@ export async function POST(req: Request) {
   const layoutOptions = {
     preheader: `Nouvelle demande espace pro de ${etablissement}`,
     eyebrow: 'Espace pro',
-    title: `Nouvelle demande — ${etablissement}`,
+    title: `Nouvelle demande - ${etablissement}`,
     rows,
     message: message ? { label: 'Message', value: nl2br(escapeHtml(message)) } : undefined,
     ctaLabel: `Répondre à ${nom}`,
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
       sender: { name: "Site Vin'Aroha", email: DEST_EMAIL },
       to: [{ email: DEST_EMAIL, name: "Vin'Aroha" }],
       replyTo: { email, name: nom },
-      subject: `Demande espace pro — ${etablissement}`,
+      subject: `Demande espace pro - ${etablissement}`,
       htmlContent,
       textContent,
     }),
