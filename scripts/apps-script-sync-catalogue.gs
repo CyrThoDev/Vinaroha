@@ -3,9 +3,9 @@
  * Ajoute un menu "Vin'Aroha" > "Synchroniser avec le site" dans la barre du Sheet.
  *
  * Ne synchronise que les lignes modifiées depuis la dernière synchro : deux colonnes sont
- * ajoutées/gérées automatiquement à la fin du tableau — "Sync (auto)" (empreinte du contenu
+ * ajoutées/gérées automatiquement à la fin du tableau - "Sync (auto)" (empreinte du contenu
  * déjà envoyé) et "ID (auto)" (identifiant permanent de la fiche sur le site, renvoyé par le
- * serveur après chaque synchro réussie — garantit que renommer un produit met à jour sa fiche
+ * serveur après chaque synchro réussie - garantit que renommer un produit met à jour sa fiche
  * au lieu d'en créer une nouvelle). Ne pas modifier ces colonnes à la main.
  *
  * Avant d'utiliser :
@@ -122,11 +122,11 @@ function syncCatalogue() {
   }
 
   if (toSend.length === 0) {
-    ui.alert('Aucune modification détectée depuis la dernière synchro — rien à envoyer.')
+    ui.alert('Aucune modification détectée depuis la dernière synchro - rien à envoyer.')
     return
   }
 
-  // Étape 1 — Prévisualisation : on demande au serveur ce que la synchro changerait, sans qu'il
+  // Étape 1 - Prévisualisation : on demande au serveur ce que la synchro changerait, sans qu'il
   // écrive quoi que ce soit dans Sanity (dryRun), pour pouvoir valider ou annuler en connaissance
   // de cause avant toute écriture réelle.
   const preview = postToServer_(toSend, true)
@@ -143,11 +143,11 @@ function syncCatalogue() {
     ui.ButtonSet.YES_NO
   )
   if (confirmed !== ui.Button.YES) {
-    ui.alert('Synchronisation annulée — aucune modification n\'a été appliquée.')
+    ui.alert('Synchronisation annulée - aucune modification n\'a été appliquée.')
     return
   }
 
-  // Étape 2 — Application réelle, avec exactement les mêmes lignes que celles prévisualisées.
+  // Étape 2 - Application réelle, avec exactement les mêmes lignes que celles prévisualisées.
   const result = postToServer_(toSend, false)
   if (!result) return
 
@@ -164,7 +164,7 @@ function syncCatalogue() {
     }
   })
 
-  let message = `✅ Synchro appliquée : ${result.synced} ligne(s) — ${result.created} créé(s), ${result.updated} mis à jour`
+  let message = `✅ Synchro appliquée : ${result.synced} ligne(s) - ${result.created} créé(s), ${result.updated} mis à jour`
   if (result.errors && result.errors.length > 0) {
     message += `\n\n⚠️ ${result.errors.length} ligne(s) ignorée(s) (seront retentées au prochain lancement) :\n${formatErrors_(result.errors)}`
   }
@@ -206,9 +206,9 @@ function formatErrors_(errors) {
 }
 
 // Construit le texte de la boîte de dialogue de prévisualisation : combien de lignes, et surtout
-// CE qui va changer sur chacune — jamais juste un total, pour pouvoir repérer une erreur avant de valider.
+// CE qui va changer sur chacune - jamais juste un total, pour pouvoir repérer une erreur avant de valider.
 function buildPreviewMessage_(preview) {
-  let message = `${preview.totalRows} ligne(s) vont être synchronisées — ${preview.created} création(s), ${preview.updated} mise(s) à jour\n`
+  let message = `${preview.totalRows} ligne(s) vont être synchronisées - ${preview.created} création(s), ${preview.updated} mise(s) à jour\n`
 
   preview.changes.forEach((c) => {
     if (c.kind === 'created') {

@@ -18,7 +18,7 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Zone logo — uniquement sur la home */}
+      {/* Zone logo - uniquement sur la home */}
       {isHome && (
         <div className="bg-background py-10 hidden md:flex flex-col items-center justify-center">
           <Link href="/">
@@ -65,7 +65,7 @@ export function SiteHeader() {
           </div>
         )}
 
-        {/* Mobile — identique sur toutes les pages */}
+        {/* Mobile - identique sur toutes les pages */}
         <div className="md:hidden flex items-center justify-between">
           <Link href="/">
             <img src="/logo-vinaroha.svg" alt="Vin'Aroha" className="h-8 w-auto" />

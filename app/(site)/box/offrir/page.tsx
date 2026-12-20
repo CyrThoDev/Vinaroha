@@ -2,15 +2,20 @@ import type { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
 import { boxPageOffresQuery, boxPageOffrirQuery } from '@/sanity/lib/queries'
 import type { BoxPageHeroData } from '@/sanity/lib/queries'
+import { ogImageFromSanity } from '@/app/lib/seo'
 import { PageHero } from '../../_components/PageHero'
 import { CommandeForm } from '../CommandeForm'
 import type { OffreBox } from '../pricing'
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
-  title: 'Offrir la Box',
-  description: "Offrez la Box Vin'Aroha : choisissez la formule et la durée, nous nous chargeons de l'envoi.",
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await client.fetch<BoxPageHeroData | null>(boxPageOffrirQuery as string).catch(() => null)
+  return {
+    title: 'Offrir la Box',
+    description: "Offrez la Box Vin'Aroha : choisissez la formule et la durée, nous nous chargeons de l'envoi.",
+    openGraph: { images: ogImageFromSanity(hero?.image?.asset?.url) },
+  }
 }
 
 export default async function OffrirBoxPage() {

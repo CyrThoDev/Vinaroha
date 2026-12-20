@@ -111,7 +111,7 @@ export const producteurSchema = defineType({
       name: 'styleBiere',
       title: 'Style',
       type: 'string',
-      description: 'Filtre spécifique aux bières — texte libre, ex : Blonde, Ambrée, IPA...',
+      description: 'Filtre spécifique aux bières - texte libre, ex : Blonde, Ambrée, IPA...',
       hidden: ({ document }) => document?.typeArticle !== 'bieres',
     }),
     defineField({

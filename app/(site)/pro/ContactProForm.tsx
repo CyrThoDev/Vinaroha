@@ -51,7 +51,7 @@ export function ContactProForm() {
   return (
     <form onSubmit={handleSubmit} className="max-w-lg flex flex-col gap-3">
 
-      {/* Piège anti-robots — invisible et ignoré par les humains */}
+      {/* Piège anti-robots - invisible et ignoré par les humains */}
       <input
         type="text"
         value={website}

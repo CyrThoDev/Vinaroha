@@ -82,7 +82,7 @@ export function Asset({
     // d'échelle non-uniforme qui désynchronise sa taille visuelle de sa taille mesurée en JS
     // (boutons de zoom minuscules, coordonnées de clic fausses). On normalise donc le path du
     // clipPath en coordonnées relatives (0..1) et on l'applique en CSS clip-path directement
-    // sur le contenu, à sa vraie taille — sans jamais mettre le contenu à l'échelle.
+    // sur le contenu, à sa vraie taille - sans jamais mettre le contenu à l'échelle.
     const viewBoxAttr = svg.match(/viewBox="([^"]*)"/)?.[1] ?? '0 0 1500 1500'
     const [, , vbWidthStr, vbHeightStr] = viewBoxAttr.split(/\s+/)
     const vbWidth = parseFloat(vbWidthStr) || 1500
@@ -95,7 +95,7 @@ export function Asset({
       ? [...clipBlock.matchAll(/<path[^>]*\sd="([^"]+)"/g)].map(m => m[1]).join(' ')
       : ''
     // Notre normalisation suppose des coordonnées toujours par paires (x, y) : valable pour
-    // M/L/C/S/Q/T mais pas pour H/V/A (paramètres asymétriques) — on ne clippe pas dans ce cas.
+    // M/L/C/S/Q/T mais pas pour H/V/A (paramètres asymétriques) - on ne clippe pas dans ce cas.
     const canNormalize = combinedD.length > 0 && !/[HVAhva]/.test(combinedD)
 
     if (canNormalize) {

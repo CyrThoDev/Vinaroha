@@ -15,7 +15,7 @@ export function DecouvrirProducteurs() {
             className="absolute inset-0 w-full h-full pointer-events-none  [&_svg]:w-full [&_svg]:h-full "
           />
 
-          {/* Col gauche — contenu */}
+          {/* Col gauche - contenu */}
           <div className="flex flex-col gap-3 px-4 md:px-8 py-10 relative z-10 text-white">
             <h2 className="font-accent text-4xl md:text-5xl uppercase leading-none">
               Sur nos étagères
@@ -25,7 +25,7 @@ export function DecouvrirProducteurs() {
             </p>
           </div>
 
-          {/* Col droite — CTA */}
+          {/* Col droite - CTA */}
           <div className="flex items-center justify-center p-8 relative z-10">
             <Link
               href="/producteurs"

@@ -3,7 +3,7 @@ import { CaseIcon } from '@sanity/icons'
 
 export const proPageHeroSchema = defineType({
   name: 'proPageHero',
-  title: 'Page Pro & Restaurateurs — En-tête',
+  title: 'Page Pro & Restaurateurs - En-tête',
   type: 'document',
   icon: CaseIcon,
   fields: [
@@ -16,7 +16,7 @@ export const proPageHeroSchema = defineType({
 
 export const proPageAvantagesSchema = defineType({
   name: 'proPageAvantages',
-  title: 'Page Pro & Restaurateurs — Avantages',
+  title: 'Page Pro & Restaurateurs - Avantages',
   type: 'document',
   icon: CaseIcon,
   fields: [
@@ -38,7 +38,7 @@ export const proPageAvantagesSchema = defineType({
 
 export const proPageOffreSchema = defineType({
   name: 'proPageOffre',
-  title: 'Page Pro & Restaurateurs — Notre offre',
+  title: 'Page Pro & Restaurateurs - Notre offre',
   type: 'document',
   icon: CaseIcon,
   fields: [
@@ -64,7 +64,7 @@ export const proPageOffreSchema = defineType({
 
 export const proPageCommentCaMarcheSchema = defineType({
   name: 'proPageCommentCaMarche',
-  title: 'Page Pro & Restaurateurs — Comment ça marche',
+  title: 'Page Pro & Restaurateurs - Comment ça marche',
   type: 'document',
   icon: CaseIcon,
   fields: [
@@ -86,7 +86,7 @@ export const proPageCommentCaMarcheSchema = defineType({
 
 export const proPageTemoignagesSchema = defineType({
   name: 'proPageTemoignages',
-  title: 'Page Pro & Restaurateurs — Témoignages',
+  title: 'Page Pro & Restaurateurs - Témoignages',
   type: 'document',
   icon: CaseIcon,
   fields: [
@@ -109,7 +109,7 @@ export const proPageTemoignagesSchema = defineType({
 
 export const proPageFaqSchema = defineType({
   name: 'proPageFaq',
-  title: 'Page Pro & Restaurateurs — FAQ',
+  title: 'Page Pro & Restaurateurs - FAQ',
   type: 'document',
   icon: CaseIcon,
   fields: [

@@ -28,7 +28,7 @@ export function EvenementsEtCadeaux({ items, disabled = false, eyebrow, titre, t
 
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 
-        {/* Col gauche — texte + CTA */}
+        {/* Col gauche - texte + CTA */}
         <div className="flex flex-col gap-4">
           <p className="font-black uppercase text-xs md:text-sm tracking-wide text-orange">
             {eyebrow ?? 'Pour vos moments à partager'}
@@ -37,7 +37,7 @@ export function EvenementsEtCadeaux({ items, disabled = false, eyebrow, titre, t
             {titre ?? 'Vos événements et cadeaux'}
           </h2>
           <p className="max-w-md text-zinc-600">
-            {texte ?? "Privatisation, mariages, séminaires ou coffrets cadeaux — nous imaginons avec vous des moments autour du vin, sur mesure et inoubliables."}
+            {texte ?? "Privatisation, mariages, séminaires ou coffrets cadeaux - nous imaginons avec vous des moments autour du vin, sur mesure et inoubliables."}
           </p>
 
           {disabled ? (
@@ -57,7 +57,7 @@ export function EvenementsEtCadeaux({ items, disabled = false, eyebrow, titre, t
           )}
         </div>
 
-        {/* Col droite — liste numérotée */}
+        {/* Col droite - liste numérotée */}
         <div className="flex flex-col divide-y divide-zinc-900/10 border-t border-zinc-900/10">
           {cards.map(({ label, description, href }, i) => {
             const rowContent = (

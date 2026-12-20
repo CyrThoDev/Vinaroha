@@ -61,7 +61,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           ].filter(Boolean),
         }
       : {}),
-    image: 'https://vinaroha.com/og-image.jpg',
+    image: 'https://vinaroha.com/og-image.webp',
   }
 
   return (
@@ -118,7 +118,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         {/* ── CORPS DU FOOTER ────────────────────────────────────── */}
         <div className="max-w-6xl mx-auto px-6 pt-14 pb-12 grid grid-cols-1 sm:grid-cols-3 gap-10 border-b border-background/10">
 
-          {/* Col 1 — Logo + email + socials */}
+          {/* Col 1 - Logo + email + socials */}
           <div className="flex flex-col items-center text-center gap-6 sm:items-start sm:text-left">
             <Asset name="logo2" color="#FCF7EA" className="[&_svg]:h-16 [&_svg]:w-auto" />
             <a href="mailto:contact@vinaroha.com" className="text-background hover:underline text-sm transition-colors">
@@ -146,7 +146,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </div>
           </div>
 
-          {/* Col 2 — Horaires */}
+          {/* Col 2 - Horaires */}
           <div className="flex flex-col items-center gap-6 text-center">
             <div>
               <p className="font-accent text-xl mb-1">La cave</p>
@@ -174,7 +174,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </div>
           </div>
 
-          {/* Col 3 — Navigation */}
+          {/* Col 3 - Navigation */}
           <div>
             <ul className="flex flex-col items-center gap-3 sm:items-end">
               <li><Link href="/cave" className="text-sm text-background/70 hover:text-background transition-colors">La cave</Link></li>
@@ -191,7 +191,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <AgeBanner />
       <CookieBanner />
 
-      {/* Bandeau orange — copyright + légal alcool */}
+      {/* Bandeau orange - copyright + légal alcool */}
       <div className="bg-orange py-2 sm:py-1.5 select-none">
         <div className="max-w-6xl mx-auto px-6 flex flex-col items-center gap-1.5 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-left">
           <span className="text-xs uppercase text-white/90 text-center order-1 sm:order-2 sm:flex-1">

@@ -3,6 +3,7 @@ import type { PortableTextBlock } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
 import { homePageQuery, siteSettingsQuery, eventsQuery, producteurDuMoisQuery, evenementsPageQuery } from '@/sanity/lib/queries'
 import type { SanityEvent, EvenementsPageData } from '@/sanity/lib/queries'
+import { ogImageFromSanity } from '@/app/lib/seo'
 import { CaveEtHalles } from './_components/home/CaveEtHalles'
 import { BoxAbonnement } from './_components/home/BoxAbonnement'
 import { ProchainesDates } from './_components/home/ProchainesDates'
@@ -12,15 +13,19 @@ import { EvenementsEtCadeaux } from './_components/home/EvenementsEtCadeaux'
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
-  title: "Accueil",
-  description:
-    "Vin'Aroha, votre cave à vins bio à Mimizan (Landes). Découvrez nos sélections de producteurs engagés, notre box vin mensuelle et nos prochains événements.",
-  openGraph: {
-    title: "Vin'Aroha — Cave à vins bio, Mimizan",
+export async function generateMetadata(): Promise<Metadata> {
+  const homepage = await client.fetch<HomePage | null>(homePageQuery as string).catch(() => null)
+  return {
+    title: "Accueil",
     description:
-      "Votre cave à vins bio à Mimizan. Box vin, dégustations, masterclasses et rencontres producteurs.",
-  },
+      "Vin'Aroha, votre cave à vins bio à Mimizan (Landes). Découvrez nos sélections de producteurs engagés, notre box vin mensuelle et nos prochains événements.",
+    openGraph: {
+      title: "Vin'Aroha - Cave à vins bio, Mimizan",
+      description:
+        "Votre cave à vins bio à Mimizan. Box vin, dégustations, masterclasses et rencontres producteurs.",
+      images: ogImageFromSanity(homepage?.heroCave?.photo?.asset?.url),
+    },
+  }
 }
 
 type PlageHoraire = { jours: string; heures: string }

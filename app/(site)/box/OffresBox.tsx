@@ -15,7 +15,7 @@ export function OffresBox({ titre, offres, abonnementTitre, abonnementTexte }: O
   return (
     <section className="bg-background py-20 px-6 relative">
 
-      {/* Verres déco entrecroisés — chevauchent le rectangle du hero */}
+      {/* Verres déco entrecroisés - chevauchent le rectangle du hero */}
       <div className="hidden md:flex absolute -top-32 right-16 items-end z-10 pointer-events-none select-none">
         <div className="rotate-30 translate-x-10 origin-bottom">
           <Asset name="glass" color="#000000" className="w-24 [&_svg]:w-full [&_svg]:h-auto" />

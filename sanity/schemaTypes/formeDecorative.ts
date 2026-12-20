@@ -43,7 +43,7 @@ export const formeDecorativeSchema = defineType({
   preview: {
     select: { remplissage: 'remplissage', couleur: 'couleur' },
     prepare({ remplissage, couleur }) {
-      return { title: 'Forme décorative', subtitle: remplissage === 'image' ? 'Image' : `Couleur : ${couleur ?? '—'}` }
+      return { title: 'Forme décorative', subtitle: remplissage === 'image' ? 'Image' : `Couleur : ${couleur ?? '-'}` }
     },
   },
 })

@@ -25,7 +25,7 @@ export function ProducteurDuMois({ producteur }: ProducteurDuMoisProps) {
       <div className="relative max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
 
-          {/* Col gauche — texte */}
+          {/* Col gauche - texte */}
           <div className="flex flex-col gap-6">
             <div>
               <h2 className="font-accent text-4xl md:text-5xl uppercase leading-none text-zinc-900">
@@ -58,7 +58,7 @@ export function ProducteurDuMois({ producteur }: ProducteurDuMoisProps) {
             </Link>
           </div>
 
-          {/* Col droite — photo topandbottom + leaf déco */}
+          {/* Col droite - photo topandbottom + leaf déco */}
           <div className="relative">
             {/* Leaf déco haut-droite */}
             {/* <div className="absolute -top-6 -right-6 pointer-events-none select-none z-10">

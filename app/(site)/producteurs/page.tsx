@@ -3,6 +3,7 @@ import type { PortableTextBlock } from '@portabletext/react'
 import { client } from '@/sanity/lib/client'
 import { producteursPageQuery, producteurDuMoisQuery, producteursListQuery, mergeSections } from '@/sanity/lib/queries'
 import type { ProducteursPageData, SanityProducteur } from '@/sanity/lib/queries'
+import { ogImageFromSanity } from '@/app/lib/seo'
 import { Asset } from '@/app/components/Asset'
 import { PageHero } from '../_components/PageHero'
 import { ProRestaurateurs } from '../_components/ProRestaurateurs'
@@ -13,10 +14,15 @@ import { Galerie } from './Galerie'
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
-  title: 'Sur nos étagères',
-  description:
-    "Découvrez les producteurs engagés sélectionnés par Vin'Aroha : vignerons bio et biodynamiques.",
+export async function generateMetadata(): Promise<Metadata> {
+  const raw = await client.fetch<Record<string, unknown> | null>(producteursPageQuery as string).catch(() => null)
+  const page = raw ? mergeSections<ProducteursPageData>(raw) : null
+  return {
+    title: 'Sur nos étagères',
+    description:
+      "Découvrez les producteurs engagés sélectionnés par Vin'Aroha : vignerons bio et biodynamiques.",
+    openGraph: { images: ogImageFromSanity(page?.image?.asset?.url) },
+  }
 }
 
 type ProducteurDuMois = {

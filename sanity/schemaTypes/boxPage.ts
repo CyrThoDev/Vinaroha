@@ -3,7 +3,7 @@ import { PackageIcon } from '@sanity/icons'
 
 export const boxPageHeroSchema = defineType({
   name: 'boxPageHero',
-  title: 'Page La Box — En-tête',
+  title: 'Page La Box - En-tête',
   type: 'document',
   icon: PackageIcon,
   fields: [
@@ -45,7 +45,7 @@ export const boxPageOffrirSchema = defineType({
 
 export const boxPageOffresSchema = defineType({
   name: 'boxPageOffres',
-  title: 'Page La Box — Offres',
+  title: 'Page La Box - Offres',
   type: 'document',
   icon: PackageIcon,
   fields: [
@@ -64,7 +64,7 @@ export const boxPageOffresSchema = defineType({
               title: 'Formule',
               type: 'string',
               readOnly: true,
-              description: 'Juste pour repérer quelle box est laquelle ici — le nom est fixé dans le code et ne peut pas être changé.',
+              description: 'Juste pour repérer quelle box est laquelle ici - le nom est fixé dans le code et ne peut pas être changé.',
             }),
             defineField({
               name: 'image',
@@ -78,19 +78,19 @@ export const boxPageOffresSchema = defineType({
             defineField({ name: 'prix', title: 'Prix de base', type: 'string', description: 'Affiché tant que les prix par durée ci-dessous ne sont pas renseignés. Ex : À partir de 25€ par mois' }),
             defineField({
               name: 'prix3Mois',
-              title: 'Prix mensuel — engagement 3 mois',
+              title: 'Prix mensuel - engagement 3 mois',
               type: 'number',
               description: 'En euros. Laisser vide pour afficher le prix de base.',
             }),
             defineField({
               name: 'prix6Mois',
-              title: 'Prix mensuel — engagement 6 mois',
+              title: 'Prix mensuel - engagement 6 mois',
               type: 'number',
               description: 'En euros. Laisser vide pour afficher le prix de base.',
             }),
             defineField({
               name: 'prix12Mois',
-              title: 'Prix mensuel — engagement 12 mois',
+              title: 'Prix mensuel - engagement 12 mois',
               type: 'number',
               description: 'En euros. Laisser vide pour afficher le prix de base.',
             }),
@@ -109,21 +109,21 @@ export const boxPageOffresSchema = defineType({
 
 export const boxPageCommentCaMarcheSchema = defineType({
   name: 'boxPageCommentCaMarche',
-  title: 'Page La Box — Comment ça marche',
+  title: 'Page La Box - Comment ça marche',
   type: 'document',
   icon: PackageIcon,
   fields: [
     defineField({ name: 'commentCaMarcheTitre', title: 'Titre', type: 'string', description: 'Ex : Comment ça marche ?' }),
     defineField({ name: 'etape1Texte', title: 'Étape 1', type: 'string', description: 'Ex : Je m\'abonne à la box de mon choix' }),
     defineField({ name: 'etape2Texte', title: 'Étape 2', type: 'string', description: 'Ex : Je réceptionne ma commande à la cave le 10 du mois' }),
-    defineField({ name: 'etape2Note', title: 'Étape 2 — précision', type: 'string', description: 'Ex : (Pas d\'expédition possible)' }),
+    defineField({ name: 'etape2Note', title: 'Étape 2 - précision', type: 'string', description: 'Ex : (Pas d\'expédition possible)' }),
   ],
   preview: { prepare: () => ({ title: 'Comment ça marche' }) },
 })
 
 export const boxPageTemoignageSchema = defineType({
   name: 'boxPageTemoignage',
-  title: 'Page La Box — Témoignages',
+  title: 'Page La Box - Témoignages',
   type: 'document',
   icon: PackageIcon,
   fields: [
@@ -149,7 +149,7 @@ export const boxPageTemoignageSchema = defineType({
 
 export const boxPageFaqSchema = defineType({
   name: 'boxPageFaq',
-  title: 'Page La Box — FAQ',
+  title: 'Page La Box - FAQ',
   type: 'document',
   icon: PackageIcon,
   fields: [

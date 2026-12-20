@@ -3,7 +3,7 @@ import { UsersIcon } from '@sanity/icons'
 
 export const producteursPageHeroSchema = defineType({
   name: 'producteursPageHero',
-  title: 'Page Producteurs — En-tête',
+  title: 'Page Producteurs - En-tête',
   type: 'document',
   icon: UsersIcon,
   fields: [
@@ -16,7 +16,7 @@ export const producteursPageHeroSchema = defineType({
 
 export const producteursPageRencontrerSchema = defineType({
   name: 'producteursPageRencontrer',
-  title: 'Page Producteurs — Rencontre',
+  title: 'Page Producteurs - Rencontre',
   type: 'document',
   icon: UsersIcon,
   fields: [
@@ -28,7 +28,7 @@ export const producteursPageRencontrerSchema = defineType({
 
 export const producteursPageGalerieSchema = defineType({
   name: 'producteursPageGalerie',
-  title: 'Page Producteurs — Galerie',
+  title: 'Page Producteurs - Galerie',
   type: 'document',
   icon: UsersIcon,
   fields: [

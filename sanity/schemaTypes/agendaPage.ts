@@ -3,7 +3,7 @@ import { CalendarIcon } from '@sanity/icons'
 
 export const agendaPageHeroSchema = defineType({
   name: 'agendaPageHero',
-  title: 'Page Agenda — En-tête',
+  title: 'Page Agenda - En-tête',
   type: 'document',
   icon: CalendarIcon,
   fields: [
@@ -16,7 +16,7 @@ export const agendaPageHeroSchema = defineType({
 
 export const agendaPageEvenementsSchema = defineType({
   name: 'agendaPageEvenements',
-  title: 'Page Agenda — Nos événements',
+  title: 'Page Agenda - Nos événements',
   type: 'document',
   icon: CalendarIcon,
   fields: [

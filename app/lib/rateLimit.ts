@@ -1,5 +1,5 @@
 // Rate limiting en mémoire, par instance de fonction serverless.
-// Suffisant pour dissuader les scripts spammeurs sur un site à faible trafic — ne remplace pas
+// Suffisant pour dissuader les scripts spammeurs sur un site à faible trafic - ne remplace pas
 // un vrai rate limiter distribué (Upstash/Redis) si le trafic devient important un jour.
 
 type Entry = { count: number; resetAt: number }

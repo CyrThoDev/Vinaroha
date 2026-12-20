@@ -3,7 +3,7 @@ import { HomeIcon } from '@sanity/icons'
 
 export const cavePageHeroSchema = defineType({
   name: 'cavePageHero',
-  title: 'Page La Cave — En-tête',
+  title: 'Page La Cave - En-tête',
   type: 'document',
   icon: HomeIcon,
   fields: [
@@ -21,7 +21,7 @@ export const cavePageHeroSchema = defineType({
 
 export const cavePageValeursSchema = defineType({
   name: 'cavePageValeurs',
-  title: 'Page La Cave — Vos valeurs',
+  title: 'Page La Cave - Vos valeurs',
   type: 'document',
   icon: HomeIcon,
   fields: [
@@ -34,7 +34,7 @@ export const cavePageValeursSchema = defineType({
 
 export const cavePageEquipeSchema = defineType({
   name: 'cavePageEquipe',
-  title: 'Page La Cave — Notre équipe',
+  title: 'Page La Cave - Notre équipe',
   type: 'document',
   icon: HomeIcon,
   fields: [
@@ -59,7 +59,7 @@ export const cavePageEquipeSchema = defineType({
 
 export const cavePageProjetsSchema = defineType({
   name: 'cavePageProjets',
-  title: 'Page La Cave — Vos projets',
+  title: 'Page La Cave - Vos projets',
   type: 'document',
   icon: HomeIcon,
   fields: [
@@ -89,7 +89,7 @@ export const cavePageProjetsSchema = defineType({
 
 export const cavePageAvisSchema = defineType({
   name: 'cavePageAvis',
-  title: 'Page La Cave — Avis clients',
+  title: 'Page La Cave - Avis clients',
   type: 'document',
   icon: HomeIcon,
   fields: [
@@ -116,7 +116,7 @@ export const cavePageAvisSchema = defineType({
 
 export const cavePageGalerieSchema = defineType({
   name: 'cavePageGalerie',
-  title: 'Page La Cave — Galerie',
+  title: 'Page La Cave - Galerie',
   type: 'document',
   icon: HomeIcon,
   fields: [

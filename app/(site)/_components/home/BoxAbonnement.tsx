@@ -22,7 +22,7 @@ export function BoxAbonnement({ imageUrl, eyebrow, titre, texte }: BoxAbonnement
             className="absolute inset-0 w-full h-full pointer-events-none  [&_svg]:w-full [&_svg]:h-full "
           />
 
-          {/* Col gauche — contenu */}
+          {/* Col gauche - contenu */}
           <div className="flex flex-col gap-5 px-12 pt-14  relative z-10">
             <div className="flex flex-col gap-2">
               <p className=" font-accent text-4xl uppercase   text-black">{eyebrow ?? 'Abonnement'}</p>
@@ -49,7 +49,7 @@ export function BoxAbonnement({ imageUrl, eyebrow, titre, texte }: BoxAbonnement
             </div>
           </div>
 
-          {/* Col droite — photo */}
+          {/* Col droite - photo */}
           <div className="flex items-center justify-center p-8 relative z-10 min-h-72">
             {imageUrl ? (
               <Asset
@@ -68,7 +68,7 @@ export function BoxAbonnement({ imageUrl, eyebrow, titre, texte }: BoxAbonnement
             )}
           </div>
 
-          {/* CTA mobile — centré, après la photo */}
+          {/* CTA mobile - centré, après la photo */}
           <div className="md:hidden flex justify-center pb-14 relative z-10">
             <Link
               href="/box"

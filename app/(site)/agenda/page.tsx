@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
 import { agendaPageQuery, eventsQuery, mergeSections } from '@/sanity/lib/queries'
 import type { AgendaPageData, SanityEvent } from '@/sanity/lib/queries'
+import { ogImageFromSanity } from '@/app/lib/seo'
 import { Asset } from '@/app/components/Asset'
 import { PageHero } from '../_components/PageHero'
 import { NosEvenements } from './NosEvenements'
@@ -9,15 +10,20 @@ import AgendaView from './AgendaView'
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
-  title: "Agenda",
-  description:
-    "Retrouvez tous les événements Vin'Aroha à Mimizan : dégustations, masterclasses, rencontres producteurs, apéros et événements sur-mesure. Inscrivez-vous en ligne.",
-  openGraph: {
-    title: "Agenda — Vin'Aroha, Mimizan",
+export async function generateMetadata(): Promise<Metadata> {
+  const raw = await client.fetch<Record<string, unknown> | null>(agendaPageQuery as string).catch(() => null)
+  const page = raw ? mergeSections<AgendaPageData>(raw) : null
+  return {
+    title: "Agenda",
     description:
-      "Dégustations, masterclasses, rencontres producteurs et apéros à Mimizan (Landes). Réservez votre place.",
-  },
+      "Retrouvez tous les événements Vin'Aroha à Mimizan : dégustations, masterclasses, rencontres producteurs, apéros et événements sur-mesure. Inscrivez-vous en ligne.",
+    openGraph: {
+      title: "Agenda - Vin'Aroha, Mimizan",
+      description:
+        "Dégustations, masterclasses, rencontres producteurs et apéros à Mimizan (Landes). Réservez votre place.",
+      images: ogImageFromSanity(page?.image?.asset?.url),
+    },
+  }
 }
 
 export default async function AgendaPage() {
