@@ -1,6 +1,7 @@
+import Image from 'next/image'
 import { Asset } from '@/app/components/Asset'
 
-type Temoignage = { citation?: string; auteur?: string; etablissement?: string }
+type Temoignage = { etablissement?: string; auteur?: string; logo?: { asset?: { url: string } }; citation?: string }
 
 type TemoignagesProps = {
   titre?: string
@@ -9,22 +10,20 @@ type TemoignagesProps = {
 
 const TEMOIGNAGES_DEFAUT: Temoignage[] = [
   {
+    etablissement: 'Restaurant Le Comptoir',
+    auteur: 'Julien',
     citation:
       "Une sélection toujours juste et un vrai accompagnement pour composer notre carte. Nos clients redemandent régulièrement les cuvées conseillées par l'équipe.",
-    auteur: 'Julien',
-    etablissement: 'Restaurant Le Comptoir',
   },
   {
+    etablissement: 'Bistrot des Halles',
+    auteur: 'Camille',
     citation:
       "Réactifs, à l'écoute et de très bons conseils. La livraison est toujours dans les temps et les tarifs pro sont très corrects.",
-    auteur: 'Camille',
-    etablissement: 'Bistrot des Halles',
   },
   {
-    citation:
-      "On a fait déguster toute l'équipe avant d'arrêter notre carte : un vrai plus pour bien vendre les bouteilles en salle.",
-    auteur: 'Marc',
     etablissement: 'La Table Marine',
+    auteur: 'Marc',
   },
 ]
 
@@ -46,12 +45,17 @@ export function Temoignages({ titre, temoignages }: TemoignagesProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
           {items.map((t, i) => (
-            <div key={t.auteur ?? i} className="flex flex-col gap-4">
-              <span className="font-black text-4xl text-orange leading-none" aria-hidden="true">&ldquo;</span>
-              <p className="text-zinc-700 leading-relaxed">{t.citation}</p>
-              <p className=" text-zinc-500 mt-auto">
-                - {t.auteur}{t.etablissement ? `, ${t.etablissement}` : ''}
-              </p>
+            <div key={t.etablissement ?? i} className="flex flex-col gap-4">
+              {t.logo?.asset?.url && (
+                <span className="relative inline-block h-12 w-32">
+                  <Image src={t.logo.asset.url} alt={t.etablissement ?? ''} fill className="object-contain object-left" />
+                </span>
+              )}
+              <div>
+                <p className="font-black text-zinc-900">{t.etablissement}</p>
+                {t.auteur && <p className="text-zinc-500">{t.auteur}</p>}
+              </div>
+              {t.citation && <p className="text-zinc-700 leading-relaxed mt-auto">{t.citation}</p>}
             </div>
           ))}
         </div>

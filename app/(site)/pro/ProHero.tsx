@@ -56,7 +56,7 @@ export function ProHero({ titre, description, imageUrl, telephone, whatsapp }: P
         </div>
 
         <div className="hidden md:flex items-center justify-center">
-          <div className="w-64 h-64">
+          <div className="w-80 h-80">
             {imageUrl ? (
               <Asset
                 name="topandbottom"
