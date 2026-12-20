@@ -56,13 +56,13 @@ export function OffresBox({ titre, offres, abonnementTitre, abonnementTexte }: O
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mt-12">
           <Link
             href="/box/abonnement"
-            className="inline-flex items-center gap-2 bg-black text-white rounded-lg font-accent text-2xl leading-snug px-6 py-2.5 w-fit hover:opacity-80 transition-opacity"
+            className="inline-flex items-center gap-2 bg-black text-white rounded-lg font-accent text-2xl leading-snug tracking-[0.015em] px-6 py-2.5 w-fit hover:opacity-80 transition-opacity"
           >
             Je m&apos;abonne &nbsp;⟶
           </Link>
           <Link
             href="/box/offrir"
-            className="inline-flex items-center gap-2 border-2 border-zinc-900 text-zinc-900 rounded-lg font-accent text-2xl leading-snug px-6 py-2.5 w-fit hover:bg-zinc-900 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 border-2 border-zinc-900 text-zinc-900 rounded-lg font-accent text-2xl leading-snug tracking-[0.015em] px-6 py-2.5 w-fit hover:bg-zinc-900 hover:text-white transition-colors"
           >
             J&apos;offre la box
             <Asset name="gift" color="currentColor" className="w-6 [&_svg]:w-full [&_svg]:h-auto" />
