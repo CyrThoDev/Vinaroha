@@ -43,19 +43,26 @@ export function Temoignages({ titre, temoignages }: TemoignagesProps) {
           {titre ?? 'Ils nous font confiance'}
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {items.map((t, i) => (
-            <div key={t.etablissement ?? i} className="flex flex-col gap-4">
+            <div
+              key={t.etablissement ?? i}
+              className="flex flex-col gap-4 rounded-xl border border-zinc-200 p-6 transition-colors hover:border-zinc-400"
+            >
               {t.logo?.asset?.url && (
-                <span className="relative inline-block h-12 w-32">
+                <span className="relative inline-block h-10 w-28">
                   <Image src={t.logo.asset.url} alt={t.etablissement ?? ''} fill className="object-contain object-left" />
                 </span>
               )}
               <div>
-                <p className="font-black text-zinc-900">{t.etablissement}</p>
-                {t.auteur && <p className="text-zinc-500">{t.auteur}</p>}
+                <p className="font-accent text-2xl uppercase leading-none text-zinc-900">{t.etablissement}</p>
+                {t.auteur && <p className="text-sm text-zinc-500 mt-1.5">{t.auteur}</p>}
               </div>
-              {t.citation && <p className="text-zinc-700 leading-relaxed mt-auto">{t.citation}</p>}
+              {t.citation && (
+                <p className="text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-4 mt-auto">
+                  {t.citation}
+                </p>
+              )}
             </div>
           ))}
         </div>
