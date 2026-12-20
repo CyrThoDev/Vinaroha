@@ -96,11 +96,12 @@ export const proPageTemoignagesSchema = defineType({
       of: [{
         type: 'object', name: 'temoignage',
         fields: [
-          defineField({ name: 'citation', title: 'Citation', type: 'text', rows: 3 }),
-          defineField({ name: 'auteur', title: 'Auteur', type: 'string', description: 'Ex : Julien' }),
           defineField({ name: 'etablissement', title: 'Établissement', type: 'string', description: 'Ex : Restaurant Le Comptoir' }),
+          defineField({ name: 'auteur', title: 'Nom du ou des gérants', type: 'string', description: 'Ex : Julien' }),
+          defineField({ name: 'logo', title: 'Logo (optionnel)', type: 'image', options: { hotspot: true } }),
+          defineField({ name: 'citation', title: 'Citation (optionnel)', type: 'text', rows: 3, description: 'Laisser vide si pas de mot à afficher' }),
         ],
-        preview: { select: { title: 'auteur', subtitle: 'etablissement' } },
+        preview: { select: { title: 'etablissement', subtitle: 'auteur', media: 'logo' } },
       }],
     }),
   ],

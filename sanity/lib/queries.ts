@@ -260,7 +260,7 @@ export const proPageQuery = groq`{
   "avantagesDoc": *[_type == "proPageAvantages"][0] { avantagesTitre, avantages[] { titre, texte } },
   "offreDoc": *[_type == "proPageOffre"][0] { offreTitre, offreImageFond { asset->{ url } }, offre[] { titre, texte } },
   "commentCaMarche": *[_type == "proPageCommentCaMarche"][0] { commentCaMarcheTitre, etapes[] { label, texte } },
-  "temoignagesDoc": *[_type == "proPageTemoignages"][0] { temoignagesTitre, temoignages[] { citation, auteur, etablissement } },
+  "temoignagesDoc": *[_type == "proPageTemoignages"][0] { temoignagesTitre, temoignages[] { etablissement, auteur, logo { asset->{ url } }, citation } },
   "faqDoc": *[_type == "proPageFaq"][0] { faqTitre, faq[] { question, reponse } }
 }`
 
@@ -276,7 +276,7 @@ export interface ProPageData {
   commentCaMarcheTitre?: string
   etapes?: Array<{ label?: string; texte?: string }>
   temoignagesTitre?: string
-  temoignages?: Array<{ citation?: string; auteur?: string; etablissement?: string }>
+  temoignages?: Array<{ etablissement?: string; auteur?: string; logo?: { asset?: { url: string } }; citation?: string }>
   faqTitre?: string
   faq?: Array<{ question?: string; reponse?: string }>
 }
