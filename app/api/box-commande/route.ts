@@ -5,6 +5,7 @@ import { renderEmailLayout, renderEmailText, escapeHtml, nl2br, type EmailRow } 
 const BREVO_EMAIL_URL = 'https://api.brevo.com/v3/smtp/email'
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const DEST_EMAIL = process.env.BOX_COMMANDE_EMAIL || 'contact@vinaroha.com'
+const BCC_EMAIL = process.env.BOX_COMMANDE_BCC_EMAIL
 const RATE_LIMIT = 5
 const RATE_WINDOW_MS = 10 * 60 * 1000
 
@@ -99,6 +100,7 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       sender: { name: "Site Vin'Aroha", email: DEST_EMAIL },
       to: [{ email: DEST_EMAIL, name: "Vin'Aroha" }],
+      ...(BCC_EMAIL ? { bcc: [{ email: BCC_EMAIL }] } : {}),
       replyTo: { email, name: nom },
       subject: `${TYPES[type]} - ${FORMULES[formule]} (${duree})`,
       htmlContent: renderEmailLayout(teamLayout),
