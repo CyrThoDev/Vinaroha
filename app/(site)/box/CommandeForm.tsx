@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { DUREES, FORMULE_VALUES, NOMS_OFFRES, OFFRES_DEFAUT, prixAffiche, type DureeMois, type OffreBox } from './pricing'
 
 type CommandeFormProps = {
@@ -99,11 +98,6 @@ export function CommandeForm({ type, offres }: CommandeFormProps) {
                       onChange={() => setFormule(f.value)}
                       className="accent-yellow"
                     />
-                    {f.offre.image?.asset?.url && (
-                      <span className="relative inline-block w-14 h-14 rounded-lg overflow-hidden shrink-0">
-                        <Image src={f.offre.image.asset.url} alt={f.nom} fill sizes="56px" className="object-cover" />
-                      </span>
-                    )}
                     <span className="flex items-baseline gap-1.5">
                       <span className="font-lovelo text-lg uppercase leading-none text-zinc-900">La Box</span>
                       <span className="font-railey text-xl text-yellow">{f.nom}</span>
