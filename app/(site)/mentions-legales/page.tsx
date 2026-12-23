@@ -26,13 +26,14 @@ export default function MentionsLegalesPage() {
         <Block title="1. Éditeur du site">
           <p>Le site <strong>vinaroha.com</strong> est édité par :</p>
           <ul>
-            <li><strong>Raison sociale :</strong> Vin&apos;Aroha [à compléter]</li>
-            <li><strong>Forme juridique :</strong> [à compléter]</li>
-            <li><strong>SIRET :</strong> [à compléter]</li>
-            <li><strong>Adresse :</strong> [adresse complète]</li>
+            <li><strong>Raison sociale :</strong> SASU Vin&apos;Aroha</li>
+            <li><strong>Forme juridique :</strong> SASU au capital de 5 000 €</li>
+            <li><strong>SIRET :</strong> 819 889 940 00014 - RCS Mont-de-Marsan</li>
+            <li><strong>TVA intracommunautaire :</strong> FR92 819 889 940</li>
+            <li><strong>Adresse :</strong> 10 Rue de la Poste, Halles Mimizan-Plage</li>
             <li><strong>Téléphone :</strong> [numéro]</li>
             <li><strong>Email :</strong> contact(@)vinaroha.com</li>
-            <li><strong>Directrice de publication :</strong> Delphine [nom à compléter]</li>
+            <li><strong>Directrices de publication :</strong> Delphine Lespes &amp; Emmy Sevilla</li>
             <li>
               <strong>Création graphique &amp; développement :</strong>{' '}
               <a href="https://cyrielle-webdev.fr" target="_blank" rel="noopener noreferrer" className="text-orange underline underline-offset-2">
@@ -148,7 +149,7 @@ export default function MentionsLegalesPage() {
             </a>
           </p>
           <p className="text-zinc-400  mt-2">
-            Dernière mise à jour : juillet 202
+            Dernière mise à jour : décembre 2026
           </p>
         </Block>
 
