@@ -3,6 +3,7 @@ import { ResetCookieButton } from '@/app/components/ResetCookieButton'
 export const metadata = {
   title: "Mentions légales & Cookies",
   description: "Mentions légales, politique de confidentialité et gestion des cookies du site Vin'Aroha.",
+  alternates: { canonical: '/mentions-legales' },
   robots: { index: false, follow: false },
 }
 

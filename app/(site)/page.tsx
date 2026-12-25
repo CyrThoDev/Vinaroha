@@ -16,9 +16,10 @@ export const revalidate = 86400
 export async function generateMetadata(): Promise<Metadata> {
   const homepage = await client.fetch<HomePage | null>(homePageQuery as string).catch(() => null)
   return {
-    title: "Accueil",
+    title: "Cave à vins à Mimizan",
     description:
       "Vin'Aroha, votre cave à vins bio à Mimizan (Landes). Découvrez nos sélections de producteurs engagés, notre box vin mensuelle et nos prochains événements.",
+    alternates: { canonical: '/' },
     openGraph: {
       title: "Vin'Aroha - Cave à vins bio, Mimizan",
       description:

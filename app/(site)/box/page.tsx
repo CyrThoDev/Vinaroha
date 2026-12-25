@@ -16,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = raw ? mergeSections<BoxPageData>(raw) : null
   return {
     title: 'La Box',
+    alternates: { canonical: '/box' },
     description:
       "La Box Vin'Aroha : chaque mois, une sélection de cuvées dénichées par Delphine, à déguster chez vous ou à offrir.",
     openGraph: { images: ogImageFromSanity(page?.image?.asset?.url) },

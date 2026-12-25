@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = raw ? mergeSections<ProducteursPageData>(raw) : null
   return {
     title: 'Sur nos étagères',
+    alternates: { canonical: '/producteurs' },
     description:
       "Découvrez les producteurs engagés sélectionnés par Vin'Aroha : vignerons bio et biodynamiques.",
     openGraph: { images: ogImageFromSanity(page?.image?.asset?.url) },
