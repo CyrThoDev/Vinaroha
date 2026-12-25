@@ -99,7 +99,7 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;"
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" class="vr-card" style="max-width:600px;width:100%;background-color:#ffffff;" bgcolor="#ffffff">
         <tr>
           <td class="vr-card" style="background-color:#ffffff;padding:20px 24px 4px;text-align:center;" bgcolor="#ffffff">
-            <img src="https://vinaroha.vercel.app/logo-email-badge.png" width="150" height="150" alt="Vin'Aroha - Cave à vins, Mimizan" style="display:inline-block;width:150px;height:150px;border:0;" />
+            <img src="https://vinaroha.com/logo-email-badge.png" width="150" height="150" alt="Vin'Aroha - Cave à vins, Mimizan" style="display:inline-block;width:150px;height:150px;border:0;" />
           </td>
         </tr>
         <tr>

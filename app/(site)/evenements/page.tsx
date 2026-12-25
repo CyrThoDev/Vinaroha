@@ -18,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = raw ? mergeSections<EvenementsPageData>(raw) : null
   return {
     title: 'Vos Événements & Cadeaux',
+    alternates: { canonical: '/evenements' },
     description:
       "Privatisation de la cave, mariages et réceptions, cadeaux et entreprises : Vin'Aroha vous accompagne pour tous vos événements autour du vin.",
     openGraph: { images: ogImageFromSanity(page?.image?.asset?.url) },

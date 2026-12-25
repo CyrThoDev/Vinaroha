@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = raw ? mergeSections<ProPageData>(raw) : null
   return {
     title: 'Professionnels & Restaurateurs',
+    alternates: { canonical: '/pro' },
     description:
       "Vous êtes restaurateur ou professionnel ? Vin'Aroha vous accompagne avec une sélection de vins bio et biodynamiques, des tarifs pro et un suivi personnalisé.",
     openGraph: { images: ogImageFromSanity(page?.image?.asset?.url) },

@@ -15,7 +15,7 @@
  * 3. Adapter SHEET_NAME si l'onglet ne s'appelle pas "Feuille 1".
  */
 
-const SITE_URL = 'https://vinaroha.vercel.app' // à remplacer par https://vinaroha.com une fois le DNS basculé sur Vercel
+const SITE_URL = 'https://vinaroha.com'
 const SYNC_SECRET = 'COLLER_ICI_LE_SECRET'
 const SHEET_NAME = 'Feuille 1'
 const SYNC_COLUMN_HEADER = 'Sync (auto)'

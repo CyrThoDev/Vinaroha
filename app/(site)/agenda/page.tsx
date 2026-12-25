@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = raw ? mergeSections<AgendaPageData>(raw) : null
   return {
     title: "Agenda",
+    alternates: { canonical: '/agenda' },
     description:
       "Retrouvez tous les événements Vin'Aroha à Mimizan : dégustations, masterclasses, rencontres producteurs, apéros et événements sur-mesure. Inscrivez-vous en ligne.",
     openGraph: {

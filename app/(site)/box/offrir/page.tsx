@@ -13,6 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const hero = await client.fetch<BoxPageHeroData | null>(boxPageOffrirQuery as string).catch(() => null)
   return {
     title: 'Offrir la Box',
+    alternates: { canonical: '/box/offrir' },
     description: "Offrez la Box Vin'Aroha : choisissez la formule et la durée, nous nous chargeons de l'envoi.",
     openGraph: { images: ogImageFromSanity(hero?.image?.asset?.url) },
   }

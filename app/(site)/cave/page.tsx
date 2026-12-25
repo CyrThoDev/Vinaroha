@@ -21,6 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = raw ? mergeSections<CavePageData>(raw) : null
   return {
     title: 'La Cave',
+    alternates: { canonical: '/cave' },
     description:
       "La cave Vin'Aroha à Mimizan : un lieu de rencontre et de dégustation autour de vins bio et biodynamiques choisis avec soin.",
     openGraph: { images: ogImageFromSanity(page?.heroImages?.[0]?.asset?.url) },
